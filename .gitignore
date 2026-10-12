@@ -1,0 +1,40 @@
+# 依赖与构建产物
+node_modules/
+dist/
+dist-v4/
+.vite/
+backups/
+
+# 本地录音、凭据及服务器交接材料
+src/assets/audio/
+*.mp3
+*.wav
+*.m4a
+*.ogg
+*.flac
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.json
+.aws/
+.ssh/
+scripts/
+docs/handoff/
+.impeccable.md
+__pycache__/
+
+# 本地评审与测试产物
+review/
+playwright-report/
+test-results/
+
+# 日志与编辑器文件
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
