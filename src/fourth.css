@@ -930,3 +930,17 @@ html[data-theme="light"] .hero-rail>a:hover,html[data-theme="light"] .hero-rail>
   .voice-demo-console li{padding:21px 0;gap:10px 16px}
 }
 @media(prefers-reduced-motion:reduce){.is-playing .voice-demo-wave i{animation:none;opacity:.46}}
+/* Chinese text needs natural character wrapping and taller heading lines. */
+:lang(zh-CN) .v4 .fragmented-heading,
+:lang(zh-CN) .v4 .footer-top h2 {
+  line-height: 1.18;
+  letter-spacing: -.015em;
+  font-size: clamp(2.5rem, 4.3vw, 5rem);
+}
+:lang(zh-CN) .fragmented-word { display: inline; }
+:lang(zh-CN) .v4 h3 { line-height: 1.2; letter-spacing: -.015em; }
+:lang(zh-CN) .operations-workbench>nav button.is-active:after { content: "当前阶段"; }
+@media(max-width:480px) {
+  :lang(zh-CN) .v4-nav-toggle span:after { content: "菜单"; }
+  :lang(zh-CN) .v4-nav.is-open .v4-nav-toggle span:after { content: "关闭"; }
+}

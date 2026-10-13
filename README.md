@@ -20,7 +20,7 @@ This repository contains the integrated website frontend. `index.html` and `inte
 
 The page includes an interactive product showcase, voice samples, product and workflow sections, light/dark themes, language controls, scroll transitions, and a pointer-driven wordmark field. Some sales and deployment details still need confirmation before treating the site as final customer-facing product copy.
 
-The language selector currently translates navigation and hero copy; it is not full-site localization. Desktop presentation is the current design priority. Some diagrams and status values are illustrative demonstrations rather than live product data. The deployed website may differ from this source snapshot.
+Simplified Chinese translates the complete page, including interactive product, workflow, scenario and deployment panels. Other language options currently translate navigation and hero copy. The language choice is retained after refreshing. Desktop presentation is the current design priority. Some diagrams and status values are illustrative demonstrations rather than live product data. The deployed website may differ from this source snapshot.
 
 ## Run locally
 
@@ -98,6 +98,10 @@ healthcare-consultation.mp3
 The directory and audio extensions are ignored by Git. Without recordings, the project still builds and the corresponding play controls are disabled with a `SAMPLE NOT INCLUDED` label. After adding approved recordings, restart the development server or rebuild to enable playback.
 
 仓库不包含音频、API key、服务器信息或内部交接材料。首次克隆可以正常构建；需要试听时，再按上面的文件名放入经过授权的本地录音。
+
+## Localization verification
+
+Run `node --test tests/localization.test.mjs` to check Chinese coverage of product data, composed labels and preservation of existing languages.
 
 ## Deployment note
 
