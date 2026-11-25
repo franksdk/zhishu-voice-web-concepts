@@ -132,7 +132,7 @@ export const productExtensions = [
 
 export const deliveryFacts = [
   { label: 'Integration', value: 'API access for products, workflows and post-call data' },
-  { label: 'Telephony', value: 'Zhishu voice lines or connection to a customer-provided SIP service' },
+  { label: 'Telephony', value: 'Voxcall cloud lines or connection to a customer-provided SIP service' },
   { label: 'Operations', value: 'Campaign scheduling, live monitoring, callbacks and retry handling' },
   { label: 'Evidence', value: 'Recordings, transcripts, outcome summaries and analysis reports' }
 ]
