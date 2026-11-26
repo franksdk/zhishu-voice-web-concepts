@@ -944,3 +944,6 @@ html[data-theme="light"] .hero-rail>a:hover,html[data-theme="light"] .hero-rail>
   :lang(zh-CN) .v4-nav-toggle span:after { content: "菜单"; }
   :lang(zh-CN) .v4-nav.is-open .v4-nav-toggle span:after { content: "关闭"; }
 }
+
+.deployment-doc-link{display:inline-block;margin-top:16px;padding:10px 20px;border:1px solid var(--b);border-radius:999px;font-weight:650;color:var(--b)}
+.deployment-doc-link:hover{text-decoration:none;opacity:.9}
