@@ -947,3 +947,21 @@ html[data-theme="light"] .hero-rail>a:hover,html[data-theme="light"] .hero-rail>
 
 .deployment-doc-link{display:inline-block;margin-top:16px;padding:10px 20px;border:1px solid var(--b);border-radius:999px;font-weight:650;color:var(--b)}
 .deployment-doc-link:hover{text-decoration:none;opacity:.9}
+.v4-film{padding:clamp(96px,11vw,170px) clamp(24px,5.5vw,88px)}
+.v4-film>header{display:grid;grid-template-columns:.38fr 1fr .54fr;gap:clamp(28px,5vw,86px)}
+.v4-film>header>span{color:var(--b);font-size:.75rem;font-weight:750;letter-spacing:.1em}
+.v4-film>header h2{font:560 clamp(3.6rem,6vw,6.8rem)/.89 var(--display);letter-spacing:-.065em}
+.v4-film>header>p{max-width:37ch;font-size:1rem;line-height:1.65;text-wrap:pretty}
+.film-frame{margin-top:clamp(56px,7vw,100px);border:1px solid oklch(16% .025 248/.25);background:#000}
+.film-frame video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.demo-teaser{margin-top:clamp(56px,7vw,96px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border:1px solid oklch(16% .025 248/.25);color:inherit;text-decoration:none}
+.demo-teaser-media{position:relative;display:block;background:#000}
+.demo-teaser-media img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:16/9}
+.demo-teaser-media i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:var(--b);color:#fff;display:grid;place-items:center;font-style:normal;font-size:1.25rem}
+.demo-teaser-copy{display:grid;align-content:center;gap:12px;padding:clamp(24px,3.5vw,48px)}
+.demo-teaser-copy small{font-size:.68rem;letter-spacing:.1em;color:var(--b);font-weight:750}
+.demo-teaser-copy strong{font:560 clamp(1.7rem,2.6vw,2.6rem)/1.05 var(--display);letter-spacing:-.04em}
+.demo-teaser-copy>span{font-size:.95rem;line-height:1.6;opacity:.75;max-width:44ch}
+.demo-teaser-copy b{font-size:.88rem;color:var(--b)}
+.demo-teaser:hover .demo-teaser-copy b{text-decoration:underline}
+@media (max-width:760px){.v4-film{padding:76px 22px}.v4-film>header{grid-template-columns:1fr;gap:24px}.demo-teaser{grid-template-columns:1fr}}

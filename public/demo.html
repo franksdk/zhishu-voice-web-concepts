@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voxcall | Product Demo</title>
+<meta name="description" content="Watch a real Voxcall client demo: from a customer brief to a live AI outbound campaign, plus the Voxcall brand film.">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<style>
+  :root{--bg:#061229;--panel:#0a1a38;--panel2:#0d2147;--line:rgba(141,200,255,.18);--text:#e8f1fd;--muted:#9db8d8;--accent:#4fa6f2;--accent2:#8dc8ff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:920px;margin:0 auto;padding:0 22px 80px}
+  header.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--line)}
+  .brand{font-weight:800;letter-spacing:.14em;font-size:1.05rem;color:var(--text)}
+  .brand:hover{text-decoration:none}
+  .top-right{display:flex;align-items:center;gap:20px;font-size:.92rem}
+  .lang-switch{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .lang-switch button{background:transparent;border:0;color:var(--muted);padding:5px 14px;font-size:.85rem;cursor:pointer;font-family:inherit}
+  .lang-switch button.is-active{background:var(--accent);color:#fff}
+  .hero{padding:52px 0 8px}
+  .eyebrow{color:var(--accent);font-size:.8rem;font-weight:700;letter-spacing:.22em}
+  h1{font-size:2.05rem;line-height:1.3;margin:14px 0 12px;font-weight:800}
+  .hero p{color:var(--muted);max-width:46em}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:34px}
+  .card-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+  .card-head h2{font-size:1.18rem;font-weight:700}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:.8rem;color:var(--muted);white-space:nowrap}
+  .card p.note{color:var(--muted);font-size:.92rem;margin-top:12px}
+  video{width:100%;border-radius:10px;background:#000;display:block;aspect-ratio:16/9}
+  .cta{margin-top:44px;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:28px;text-align:center}
+  .cta h2{font-size:1.3rem;margin-bottom:8px}
+  .cta p{color:var(--muted);margin-bottom:20px}
+  .cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:11px 24px;border-radius:999px;border:1px solid var(--line);color:var(--text);font-weight:600}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn:hover{text-decoration:none;border-color:var(--accent2)}
+  footer.bottom{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;color:var(--muted);font-size:.88rem;flex-wrap:wrap}
+  @media (max-width:560px){h1{font-size:1.55rem}.card{padding:14px}.hero{padding:36px 0 4px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./">VOXCALL</a>
+    <div class="top-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" id="btn-zh">中文</button>
+        <button type="button" id="btn-en">EN</button>
+      </div>
+      <a href="https://voxcall.net/console" data-t="console">Log in to the console</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow" data-t="eyebrow">PRODUCT DEMO</span>
+    <h1 data-t="title">A real client demo, recorded live. No rehearsal.</h1>
+    <p data-t="sub">From a customer's brief to a configured agent, a live campaign and per-number SMS tracking — the full run, screen-recorded from an actual client session. Sensitive details are blurred.</p>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2 data-t="demoTitle">Client demo: brief → agent → live calls → results</h2>
+      <span class="chip" id="demoDur">6:12</span>
+    </div>
+    <video id="demoVideo" controls playsinline preload="none" poster="/media/poster-demo-zh.jpg">
+      <source src="/media/demo-zh.mp4" type="video/mp4">
+    </video>
+    <p class="note" data-t="demoNote">Recorded from a real client engagement. The agent is configured from the client's own requirements during the call.</p>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2 data-t="filmTitle">The Voxcall film</h2>
+      <span class="chip">0:45</span>
+    </div>
+    <video id="filmVideo" controls playsinline preload="none" poster="/media/poster-launch-zh.jpg">
+      <source src="/media/launch-zh.mp4" type="video/mp4">
+    </video>
+    <p class="note" data-t="filmNote">Why teams replace manual telesales with AI outbound — in 45 seconds.</p>
+  </section>
+
+  <section class="cta">
+    <h2 data-t="ctaTitle">Bring us one call your team handles every day.</h2>
+    <p data-t="ctaSub">We will configure its objective, voice and handoff points in a testable outbound pilot.</p>
+    <div class="cta-actions">
+      <a class="btn primary" href="https://voxcall.net/console" data-t="console">Log in to the console</a>
+      <a class="btn" href="https://t.me/frankskd" target="_blank" rel="noreferrer">Telegram</a>
+      <a class="btn" href="https://wa.me/85298408659" target="_blank" rel="noreferrer">WhatsApp</a>
+    </div>
+  </section>
+
+  <footer class="bottom">
+    <span>VOXCALL</span>
+    <a href="./" data-t="backHome">Back to home</a>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var STR = {
+    en: {console:"Log in to the console", eyebrow:"PRODUCT DEMO",
+      title:"A real client demo, recorded live. No rehearsal.",
+      sub:"From a customer's brief to a configured agent, a live campaign and per-number SMS tracking — the full run, screen-recorded from an actual client session. Sensitive details are blurred.",
+      demoTitle:"Client demo: brief → agent → live calls → results",
+      demoNote:"Recorded from a real client engagement. The agent is configured from the client's own requirements during the call.",
+      filmTitle:"The Voxcall film",
+      filmNote:"Why teams replace manual telesales with AI outbound — in 45 seconds.",
+      ctaTitle:"Bring us one call your team handles every day.",
+      ctaSub:"We will configure its objective, voice and handoff points in a testable outbound pilot.",
+      backHome:"Back to home", docTitle:"Voxcall | Product Demo", demoDur:"5:10"},
+    zh: {console:"登录控制台", eyebrow:"产品演示",
+      title:"一次真实的客户演示，全程实录，没有排练。",
+      sub:"从客户提出需求，到现场建好话术 Agent、开拨、看结果，再到逐号短信追踪——完整流程，录自一次真实的客户演示。敏感信息已打码。",
+      demoTitle:"客户演示：需求 → 建 Agent → 开拨 → 结果",
+      demoNote:"录自一次真实的客户合作：演示中按客户自己的需求现场配置话术。",
+      filmTitle:"Voxcall 宣传片",
+      filmNote:"为什么团队用 AI 外呼替代真人电销——45 秒讲清。",
+      ctaTitle:"把你们团队每天都在打的一通电话交给我们。",
+      ctaSub:"我们会把它的目标、音色和转接点配置成一个可测试的外呼试点。",
+      backHome:"返回首页", docTitle:"Voxcall | 产品演示", demoDur:"6:12"}
+  };
+  var MEDIA = {
+    zh: {demo:"/media/demo-zh.mp4", demoPoster:"/media/poster-demo-zh.jpg", film:"/media/launch-zh.mp4", filmPoster:"/media/poster-launch-zh.jpg"},
+    en: {demo:"/media/demo-en.mp4", demoPoster:"/media/poster-demo-en.jpg", film:"/media/launch-en.mp4", filmPoster:"/media/poster-launch-en.jpg"}
+  };
+  function resolveLang(){
+    var q = new URLSearchParams(location.search).get("lang");
+    if (q) return q.toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
+    try { var saved = localStorage.getItem("zhishu-locale"); if (saved) return saved.indexOf("zh") === 0 ? "zh" : "en"; } catch(e){}
+    return (navigator.language || "en").toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
+  }
+  var lang = resolveLang();
+  function swapVideo(video, src, poster){
+    if (!video) return;
+    var cur = video.currentTime || 0, wasPlaying = !video.paused && !video.ended;
+    var untouched = video.readyState === 0 && cur === 0 && video.paused;
+    if (video.getAttribute("src") !== src) {
+      video.poster = poster;
+      video.src = src;
+      if (untouched) return; /* stay lazy: browser picks the new src on first play */
+      video.load();
+      var restore = function(){
+        try { video.currentTime = cur; } catch(e){}
+        if (wasPlaying) video.play().catch(function(){});
+        video.removeEventListener("loadedmetadata", restore);
+      };
+      video.addEventListener("loadedmetadata", restore);
+    }
+  }
+  function apply(next, save){
+    lang = next;
+    var s = STR[lang], m = MEDIA[lang];
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    document.title = s.docTitle;
+    document.querySelectorAll("[data-t]").forEach(function(el){ var k = el.getAttribute("data-t"); if (s[k]) el.textContent = s[k]; });
+    document.getElementById("demoDur").textContent = s.demoDur;
+    document.getElementById("btn-zh").classList.toggle("is-active", lang === "zh");
+    document.getElementById("btn-en").classList.toggle("is-active", lang === "en");
+    swapVideo(document.getElementById("demoVideo"), m.demo, m.demoPoster);
+    swapVideo(document.getElementById("filmVideo"), m.film, m.filmPoster);
+    if (save) { try { localStorage.setItem("zhishu-locale", lang === "zh" ? "zh-CN" : "en"); } catch(e){} }
+  }
+  document.getElementById("btn-zh").addEventListener("click", function(){ apply("zh", true); });
+  document.getElementById("btn-en").addEventListener("click", function(){ apply("en", true); });
+  apply(lang, false);
+})();
+</script>
+</body>
+</html>
