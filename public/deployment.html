@@ -91,9 +91,14 @@
       </section>
 
       <section>
-        <h2><span class="no">二</span>我们交付什么</h2>
+        <h2><span class="no">二</span>适用行业与场景</h2>
+        <p class="body">Voxcall 主要服务两类客户：金融机构与持牌游戏运营商。金融场景包括还款提醒、贷款服务、KYC 与续期提醒、纠纷调解；游戏场景包括新客户激活、沉睡客户召回与回访。所有外呼只面向客户提供的、具备合法联系依据的名单，用户明确表示拒绝联系的号码立即进入拒绝名单，全系统不再触达。</p>
+      </section>
+
+      <section>
+        <h2><span class="no">三</span>我们交付什么</h2>
         <div class="cards">
-          <div class="card"><h3>数据库（部署在客户本地）</h3><p>存放客户名单、通话录音、实时转写文本、意向标签、短信发送记录，以及点击、注册、首充的归因数据。数据库在客户自己的服务器上，客户拥有全部数据的完整控制权。</p></div>
+          <div class="card"><h3>数据库（部署在客户本地）</h3><p>存放客户名单、通话录音、实时转写文本、意向标签、短信发送记录，以及点击、接通、意向与业务结果的归因数据。数据库在客户自己的服务器上，客户拥有全部数据的完整控制权。</p></div>
           <div class="card"><h3>话务系统</h3><p>负责通话控制、线路对接与全程录音，是电话真正打出去、接进来的那一层。</p></div>
           <div class="card"><h3>外呼系统</h3><p>负责任务调度：名单导入与分层、100 路并发外呼、没打通的号码自动复呼、每个任务的进度实时可见。</p></div>
           <div class="card"><h3>管理控制台</h3><p>网页端管理界面：建任务、看进度、查通话录音与转写、看意向标签和数据报表。</p></div>
@@ -102,7 +107,7 @@
       </section>
 
       <section>
-        <h2><span class="no">三</span>部署架构</h2>
+        <h2><span class="no">四</span>部署架构</h2>
         <div class="boundary">
           <span>客户本地环境（数据不出本地）</span>
           <div class="flow">
@@ -127,12 +132,12 @@
       </section>
 
       <section>
-        <h2><span class="no">四</span>一通电话是怎么跑的</h2>
+        <h2><span class="no">五</span>一通电话是怎么跑的</h2>
         <p class="body">用户接起电话后：话务系统把用户的语音实时送给 ASR 转成文字；LLM 读懂用户的意思，按话术当场生成回复；TTS 再把回复合成为当地语言的自然语音播出去。用户随时插话，AI 立刻停下来听——整通对话是多轮真聊，不是念稿。全程的录音、转写和意向标签实时写回客户本地数据库。</p>
       </section>
 
       <section>
-        <h2><span class="no">五</span>线路对接（两种方式）</h2>
+        <h2><span class="no">六</span>线路对接（两种方式）</h2>
         <div class="cards">
           <div class="card"><h3>方式一：对接客户自己的线路</h3><p>客户提供自己的电话线路和短信通道，我们负责对接、调试到可正常外呼。</p></div>
           <div class="card"><h3>方式二：直接接入我方现有线路</h3><p>使用我们已经接好的各国电话与短信线路，部署完即可开打，省去客户自己谈线路、办手续的时间。</p></div>
@@ -141,12 +146,12 @@
       </section>
 
       <section>
-        <h2><span class="no">六</span>支持的语言</h2>
-        <p class="body">目前已支持并可直接配置：孟加拉语、菲律宾语、西班牙语、葡萄牙语、英语、中文、越南语。每个市场的音色、口音和话术都按当地习惯本地化（例如菲律宾用 Taglish 混说、巴西用葡语本地音色）。</p>
+        <h2><span class="no">七</span>支持的语言</h2>
+        <p class="body">平台共支持 30 种语言。其中 7 种已完成生产交付、可直接配置：孟加拉语、菲律宾语、西班牙语、葡萄牙语、英语、中文、越南语；其余语言按项目评估后上线。每个市场的音色、口音和话术都按当地习惯本地化，而不是中文稿直译。</p>
       </section>
 
       <section>
-        <h2><span class="no">七</span>数据安全</h2>
+        <h2><span class="no">八</span>数据安全</h2>
         <ul class="list">
           <li>全部业务数据只存储在客户本地环境，不经过、不回传我方服务器，从源头上杜绝外泄</li>
           <li>用户明确说别再打，立刻进入拒绝名单（DNC），全系统生效，不再触达</li>
@@ -156,7 +161,7 @@
       </section>
 
       <section>
-        <h2><span class="no">八</span>交付流程</h2>
+        <h2><span class="no">九</span>交付流程</h2>
         <div class="steps">
           <div class="step"><b>第 1 步 · 需求确认</b><span>市场、语言、话术方向、线路方式</span></div>
           <div class="step"><b>第 2 步 · 环境准备</b><span>客户提供服务器，我方核对配置</span></div>
@@ -167,19 +172,25 @@
         </div>
       </section>
 
+      <section>
+        <h2><span class="no">十</span>费用口径</h2>
+        <p class="body">全站统一口径：SaaS 每坐席每月 $60 起，另加 AI 每分钟 $0.03；电话与短信线路按市场与线路单独计费。私有化部署按交付范围单独报价，签约报价单为准，不再使用其他币种或区间的旧口径。</p>
+      </section>
+
       <div class="cta">
         <h2>想把整套系统装进自己的环境？</h2>
         <p>联系人 Frank，聊一下你的市场、语言和线路情况，我们按私有化部署方案给你排期。</p>
         <div class="btns">
           <a class="btn primary" href="https://wa.me/85298408659" target="_blank" rel="noreferrer">WhatsApp：+852 9840 8659</a>
           <a class="btn" href="https://t.me/frankskd" target="_blank" rel="noreferrer">Telegram：@frankskd</a>
+          <a class="btn" href="mailto:frank@voxcall.net">邮件：frank@voxcall.net</a>
           <a class="btn" href="https://voxcall.net/console">登录控制台</a>
         </div>
       </div>
 
       <footer>
-        <span>VOXCALL · voxcall.net</span>
-        <span>联系人 Frank ｜ WhatsApp：+852 9840 8659 ｜ Telegram：@frankskd</span>
+        <span>© 2026 VOXCALL · 杭州萧山起始点信息技术工作室 ｜ <a href="./privacy.html">隐私政策</a> ｜ <a href="./terms.html">服务条款</a></span>
+        <span>联系人 Frank ｜ 邮件：frank@voxcall.net ｜ WhatsApp：+852 9840 8659 ｜ Telegram：@frankskd</span>
       </footer>
     </div>
   </body>

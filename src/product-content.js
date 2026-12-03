@@ -67,45 +67,45 @@ export const productLifecycle = [
 export const scenarios = [
   {
     key: 'acquisition',
-    sector: 'Marketing campaigns',
-    quote: 'I am interested, but I need to understand the offer first.',
-    action: 'The agent explains the offer, answers questions, qualifies interest and records the agreed follow-up.',
-    outcome: 'Qualified opportunity'
-  },
-  {
-    key: 'service',
-    sector: 'After-sales service',
-    quote: 'Could you explain that another way?',
-    action: 'The agent slows down, reframes the answer, checks understanding and keeps the follow-up inside the same call context.',
-    outcome: 'Resolved request'
+    sector: 'Gaming · Player activation',
+    quote: 'I registered a while ago, but I never got started.',
+    action: 'For licensed gaming operators: the agent explains the approved offer in plain terms, answers questions, qualifies interest and records the agreed follow-up.',
+    outcome: 'Qualified activation'
   },
   {
     key: 'collection',
-    sector: 'Collection support',
+    sector: 'Finance · Payment reminders',
     quote: 'I cannot make the full payment this month.',
-    action: 'The agent confirms the case context, captures the customer situation and prepares a structured request for review.',
+    action: 'The agent confirms the case context, states the approved payment options and prepares a structured payment request for review.',
     outcome: 'Structured payment request'
   },
   {
+    key: 'service',
+    sector: 'Gaming · Dormant player reactivation',
+    quote: 'I have not played in months. What has changed?',
+    action: 'The agent reconnects with dormant account holders, summarises what is new under the approved script, handles objections and records the agreed next step.',
+    outcome: 'Reactivated account'
+  },
+  {
     key: 'mediation',
-    sector: 'Dispute mediation',
+    sector: 'Finance · Loan servicing & mediation',
     quote: 'I disagree with the amount shown on the notice.',
-    action: 'The agent retrieves the case context, records the disputed point and routes consequential decisions to a human reviewer.',
+    action: 'The agent retrieves the case context, records the disputed point in neutral language and routes consequential decisions to a human reviewer.',
     outcome: 'Review-ready dispute'
   },
   {
     key: 'notifications',
-    sector: 'Callbacks and notifications',
+    sector: 'Finance · KYC & renewal reminders',
     quote: 'Yes, tomorrow afternoon works for me.',
-    action: 'The agent confirms the appointment or notice, captures the response and schedules the agreed follow-up.',
-    outcome: 'Confirmed callback'
+    action: 'The agent confirms identity-check or renewal steps, captures the response and schedules the agreed follow-up inside the same case context.',
+    outcome: 'Confirmed follow-up'
   },
   {
     key: 'integrated',
-    sector: 'Integrated programmes',
+    sector: 'Gaming · Responsible, auditable outreach',
     quote: 'Can you continue in my language and confirm the next step?',
-    action: 'The agent combines multilingual dialogue, business knowledge, telephony and system integration inside one programme.',
-    outcome: 'Completed business task'
+    action: 'Outreach runs only to opted-in contact lists, honours do-not-contact requests immediately, and keeps every recording, transcript and outcome available for audit.',
+    outcome: 'Auditable completed task'
   }
 ]
 
@@ -124,10 +124,10 @@ export const deploymentModes = [
 ]
 
 export const productExtensions = [
-  'Multimodal mediation agents',
-  'Loan mediation solutions',
-  'Asset portfolio analysis',
-  'Regional voice lines and SIP access'
+  'Finance: payment reminders, loan servicing, dispute mediation',
+  'Gaming: player activation and reactivation for licensed operators',
+  'Regional voice lines and SIP access',
+  'Per-number SMS tracking and outcome attribution'
 ]
 
 export const deliveryFacts = [
