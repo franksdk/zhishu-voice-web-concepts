@@ -484,5 +484,8 @@
   "Console login": "登录控制台",
   "Log in to the console": "登录控制台",
   "frank@voxcall.net": "frank@voxcall.net",
-  "Confirmed follow-up": "已确认的跟进"
+  "Confirmed follow-up": "已确认的跟进",
+  "The agent confirms the case context, states the approved payment options and prepares a structured payment request for review.": "智能体确认案件背景，说明经批准的还款选项，并准备一份结构化的还款请求供审核。",
+  "The agent retrieves the case context, records the disputed point in neutral language and routes consequential decisions to a human reviewer.": "智能体获取案件背景，以中立的语言记录争议点，并将重要决策交由人工审核。",
+  "The agent confirms identity-check or renewal steps, captures the response and schedules the agreed follow-up inside the same case context.": "智能体确认身份核验或续期步骤，记录客户答复，并在同一案件背景下安排约定的后续跟进。"
 }
