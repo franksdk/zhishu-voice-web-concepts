@@ -1148,3 +1148,26 @@ html[data-theme="light"] .scenario-node-orbit{fill:rgba(0,113,227,.05);stroke:rg
 html[data-theme="light"] .scenario-node-ring{fill:#ffffff;stroke:#0071e3}
 html[data-theme="light"] .scenario-node-core{fill:#0071e3}
 html[data-theme="light"] .scenario-node-index{fill:#515154}
+
+/* ===== Apple light layer 5: panel internals (post-QA round 2) ===== */
+html[data-theme="light"] .v4 section>header p{color:#515154}
+html[data-theme="light"] .platform-screen h3,html[data-theme="light"] .platform-screen h4{color:#1d1d1f;text-shadow:none}
+html[data-theme="light"] .platform-screen p,html[data-theme="light"] .platform-screen li{color:#515154}
+html[data-theme="light"] .platform-screen button{color:#0066cc}
+html[data-theme="light"] .instrument-readout{color:#515154}
+html[data-theme="light"] .operation-signal{background:linear-gradient(180deg,#ffffff,#f5f5f7);color:#1d1d1f;border:1px solid rgba(29,29,31,.12);border-radius:22px;clip-path:none;box-shadow:0 24px 60px rgba(0,0,0,.08)}
+html[data-theme="light"] .operation-signal circle,html[data-theme="light"] .operation-signal rect{fill:#ffffff;stroke:rgba(0,113,227,.55);filter:none}
+html[data-theme="light"] .operation-signal g.is-lit circle,html[data-theme="light"] .operation-signal g.is-lit rect{fill:#0071e3;stroke:#ffffff}
+html[data-theme="light"] .operation-signal text{fill:#515154}
+html[data-theme="light"] .operation-signal g.is-lit text{fill:#1d1d1f}
+html[data-theme="light"] .operation-signal>div{border-color:rgba(29,29,31,.1)}
+html[data-theme="light"] .operation-signal>div span{color:#86868b}
+html[data-theme="light"] .operation-signal>div span.active{color:#1d1d1f}
+html[data-theme="light"] .lifecycle-readout span{color:#0066cc}
+html[data-theme="light"] .lifecycle-readout p{color:#515154}
+html[data-theme="light"] .lifecycle-legend span{color:#515154}
+html[data-theme="light"] .evidence-stage-nav button small{color:#515154}
+html[data-theme="light"] .scenario-route-field text{fill:#515154}
+html[data-theme="light"] .scenario-route-field line{stroke:#0071e3}
+html[data-theme="light"] .scenario-route-status{background:#eef1f5;border-top:1px solid rgba(29,29,31,.08)}
+html[data-theme="light"] .scenario-route-status span{color:#515154}
