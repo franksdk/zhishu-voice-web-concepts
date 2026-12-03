@@ -1087,3 +1087,13 @@ html[data-theme="light"] .v4-footer p,html[data-theme="light"] .footer-conversio
 html[data-theme="light"] .footer-bottom{padding-right:120px}
 html[data-theme="light"] .v4-scenarios>article{overflow:visible}
 html[data-theme="light"] .deployment-diagram{clip-path:none;border-radius:22px}
+
+/* ===== Apple light fix layer 3 (XiaoQ must-fix) ===== */
+html[data-theme="light"] .v4-operations .product-instrument text,html[data-theme="light"] .platform-screen .product-instrument text{fill:#d7e3f5}
+html[data-theme="light"] .v4-operations .instrument-caption,html[data-theme="light"] .platform-screen .instrument-caption{fill:#b9c9e2}
+html[data-theme="light"] .evidence-workbench>footer span{color:#b9c9e2}
+html[data-theme="light"] .evidence-workbench>header small{color:#c3d2e8}
+html[data-theme="light"] .evidence-workbench p{color:#c3d2e8}
+html[data-theme="light"] .evidence-stage-nav button span{color:#a9c2e8}
+html[data-theme="light"] .platform-screen small{color:#b9c9e2}
+html[data-theme="light"] .footer-conversion>p,html[data-theme="light"] .footer-conversion small{color:#3a3a3c}
