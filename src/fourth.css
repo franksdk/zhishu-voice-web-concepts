@@ -1070,3 +1070,20 @@ html[data-theme="light"] .footer-word{color:#e9e9ee}
 html[data-theme="light"] .v4-footer a{border-color:rgba(29,29,31,.16)}
 html[data-theme="light"] .footer-top span{color:#0066cc}
 @media(max-width:780px){html[data-theme="light"] .v4-nav-cta{min-height:36px}}
+
+/* ===== Apple light fix layer 2 (post-QA) ===== */
+html[data-theme="light"] .v4-hero-copy p{color:#515154}
+html[data-theme="light"] .film-copy p,html[data-theme="light"] .platform-intro p,html[data-theme="light"] .voice-demo-intro p,html[data-theme="light"] .loop-copy p,html[data-theme="light"] .live-copy p,html[data-theme="light"] .governance-intro p{color:#515154}
+html[data-theme="light"] .voice-demo-console li.is-selected{background:#e8e8ed;color:#1d1d1f}
+html[data-theme="light"] .operations-route{background:#ffffff;box-shadow:0 18px 44px rgba(0,0,0,.08);clip-path:none;border-radius:18px}
+html[data-theme="light"] .operations-route span{opacity:.55;color:#515154}
+html[data-theme="light"] .operations-route span.is-active{opacity:1;color:#0071e3}
+html[data-theme="light"] .loop-plot{border-color:rgba(29,29,31,.1);background-image:radial-gradient(circle,rgba(29,29,31,.12) 1px,transparent 1px)}
+html[data-theme="light"] .loop-plot text{fill:#6e6e73}
+html[data-theme="light"] .evidence-workbench{color:#eef3fa}
+html[data-theme="light"] .evidence-workbench>header strong{color:#f5f5f7}
+html[data-theme="light"] .evidence-stage-nav h3{color:#f5f5f7}
+html[data-theme="light"] .v4-footer p,html[data-theme="light"] .footer-conversion small,html[data-theme="light"] .footer-conversion>p{color:#515154}
+html[data-theme="light"] .footer-bottom{padding-right:120px}
+html[data-theme="light"] .v4-scenarios>article{overflow:visible}
+html[data-theme="light"] .deployment-diagram{clip-path:none;border-radius:22px}
