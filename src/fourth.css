@@ -1194,3 +1194,8 @@ html[data-theme="light"] .v4-scenarios>nav button small{color:#3a3a3c}
 html[data-theme="light"] .scenario-route-field{clip-path:none!important}
 html[data-theme="light"] .scenario-route-status{z-index:5}
 html[data-theme="light"] .scenario-route-status span:last-child{margin-right:16px;flex:none}
+
+/* ===== Apple light layer 8: opacity/weight were the real culprits ===== */
+html[data-theme="light"] .v4-scenarios>nav small{opacity:1;color:#3a3a3c;font-weight:640}
+html[data-theme="light"] .lifecycle-legend span{color:#1d1d1f;font-weight:640;font-size:.62rem}
+html[data-theme="light"] .lifecycle-legend span:before{border-color:#1d1d1f}
