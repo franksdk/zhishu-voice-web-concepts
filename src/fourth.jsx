@@ -405,7 +405,7 @@ function GeometryFooter(){ const t=useLocaleText();
 
 function Fourth(){
   const[locale,setLocale]=useState(()=>{try{return localStorage.getItem('zhishu-locale')||'en'}catch{return'en'}})
-  const[theme,setTheme]=useState(()=>{try{return localStorage.getItem('zhishu-theme')||'dark'}catch{return'dark'}})
+  const[theme,setTheme]=useState(()=>{try{return localStorage.getItem('zhishu-theme')||'light'}catch{return'light'}})
   useEffect(()=>{document.documentElement.lang=locale;document.title=locale==='zh-CN'?'Voxcall | 企业 AI 智能外呼':'Voxcall | Enterprise AI Outbound Calling';try{localStorage.setItem('zhishu-locale',locale)}catch{}},[locale])
   useEffect(()=>{document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;try{localStorage.setItem('zhishu-theme',theme)}catch{}},[theme])
   return <LanguageContext.Provider value={locale}><main className="v4"><ChapterFrame index={0} variant="stage"><Hero locale={locale} setLocale={setLocale} theme={theme} setTheme={setTheme}/></ChapterFrame><ChapterFrame index={1} variant="push-left"><FilmSection/></ChapterFrame><ChapterFrame index={2} variant="push-left"><Platform/></ChapterFrame><ChapterFrame index={3} variant="curtain"><CampaignOperations/></ChapterFrame><ChapterFrame index={4} variant="push-right"><LiveCall/></ChapterFrame><ChapterFrame index={5} variant="push-left"><VoiceDemos/></ChapterFrame><ChapterFrame index={6} variant="zoom"><Scenarios/></ChapterFrame><Control/><GeometryFooter/></main></LanguageContext.Provider>
