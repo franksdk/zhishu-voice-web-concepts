@@ -5,9 +5,6 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTra
 import '@fontsource-variable/archivo/wdth.css'
 import { campaignOperations, deliveryFacts, deploymentModes, governanceCapabilities, platformModules, productExtensions, productLifecycle, scenarios } from './product-content'
 import specialist from './assets/people/operational-specialist.webp'
-import customerCall from './assets/product-scenes/customer-on-ai-call.webp'
-import operationsReview from './assets/product-scenes/campaign-operations-review.webp'
-import multilingualService from './assets/product-scenes/multilingual-service.webp'
 import './global.css'
 import './fourth.css'
 
@@ -15,8 +12,8 @@ import './fourth.css'
 const localDemoAudio = import.meta.glob('./assets/audio/*.mp3', { eager:true, query:'?url', import:'default' })
 const ease = [.16, 1, .3, 1]
 const localeCopy = {
-  'zh-CN':{menu:'菜单',close:'关闭',products:'产品',how:'工作流程',solutions:'解决方案',deployment:'部署方式',demo:'预约试点演示',book:'预约试点演示',login:'登录控制台',watch:'观看演示',themeLight:'切换浅色主题',themeDark:'切换深色主题',language:'语言',eyebrow:'为金融与游戏行业打造的 AI 外呼',title:['为金融与游戏','而生的','智能外呼。'],summary:'Voxcall 为金融机构与持牌游戏运营商提供多轮真对话 AI 外呼：客户激活与召回、还款提醒、贷款服务与纠纷调解。30 种语言可支持，其中 7 种已生产交付，线路与系统一次接通。',explore:'了解产品',live:'了解通话流程',rail:['产品','通话体验','应用场景','部署方式']},
-  en:{menu:'Menu',close:'Close',products:'Products',how:'How it works',solutions:'Solutions',deployment:'Deployment',demo:'Book a pilot',book:'Book a pilot',login:'Console login',watch:'Watch the demo',themeLight:'Use light theme',themeDark:'Use dark theme',language:'Language',eyebrow:'AI OUTBOUND FOR FINANCE & GAMING',title:['Outbound calls','for finance','& gaming.'],summary:'Voxcall runs natural, multi-turn AI calls for financial services and licensed gaming operators: customer activation and reactivation, payment reminders, loan servicing and dispute mediation. 30 languages supported, 7 in production delivery, with telephony and platform in one setup.',explore:'Explore the products',live:'See how a call works',rail:['Products','Live call','Use cases','Deployment']},
+  'zh-CN':{menu:'菜单',close:'关闭',products:'产品',how:'工作流程',solutions:'解决方案',deployment:'部署方式',demo:'预约试点演示',book:'预约试点演示',login:'登录控制台',watch:'观看演示',themeLight:'切换浅色主题',themeDark:'切换深色主题',language:'语言',eyebrow:'为金融与游戏行业打造的 AI 外呼',title:['为金融与游戏','行业而生','的智能外呼。'],summary:'Voxcall 为金融机构与持牌游戏运营商提供多轮真对话 AI 外呼：客户激活与召回、还款提醒、贷款服务与纠纷调解。30 种语言可支持，其中 7 种已生产交付，线路与系统一次接通。',facts:[['30 种','语言可支持'],['7 种','已生产交付'],['$0.03','每 AI 分钟起'],['按市场','线路计费']],explore:'了解产品',live:'了解通话流程',rail:['产品','通话体验','应用场景','部署方式']},
+  en:{menu:'Menu',close:'Close',products:'Products',how:'How it works',solutions:'Solutions',deployment:'Deployment',demo:'Book a pilot',book:'Book a pilot',login:'Console login',watch:'Watch the demo',themeLight:'Use light theme',themeDark:'Use dark theme',language:'Language',eyebrow:'AI OUTBOUND FOR FINANCE & GAMING',title:['Outbound calls','for finance','& gaming.'],summary:'Voxcall runs natural, multi-turn AI calls for financial services and licensed gaming operators: customer activation and reactivation, payment reminders, loan servicing and dispute mediation. 30 languages supported, 7 in production delivery, with telephony and platform in one setup.',facts:[['30','languages supported'],['7','in production delivery'],['$0.03','per AI minute, SaaS'],['Per market','line pricing']],explore:'Explore the products',live:'See how a call works',rail:['Products','Live call','Use cases','Deployment']},
   es:{menu:'Menú',close:'Cerrar',products:'Productos',how:'Cómo funciona',solutions:'Soluciones',deployment:'Despliegue',demo:'Reservar una piloto',book:'Reservar una piloto',watch:'Ver la demo',login:'Iniciar sesión',themeLight:'Usar tema claro',themeDark:'Usar tema oscuro',language:'Idioma',eyebrow:'LLAMADAS SALIENTES CON IA AVANZADA',title:['Llamadas','que sí','escuchan.'],summary:'Diálogo avanzado, voz natural y audio en tiempo real para conversaciones salientes fluidas a gran escala.',explore:'Ver productos',live:'Ver cómo funciona',rail:['Productos','Llamada en vivo','Casos de uso','Despliegue']},
   fr:{menu:'Menu',close:'Fermer',products:'Produits',how:'Fonctionnement',solutions:'Solutions',deployment:'Déploiement',demo:'Réserver un pilote',book:'Réserver un pilote',watch:'Voir la démo',login:'Se connecter',themeLight:'Activer le thème clair',themeDark:'Activer le thème sombre',language:'Langue',eyebrow:'APPELS SORTANTS PROPULSÉS PAR L’IA',title:['Des appels','qui savent','écouter.'],summary:'Dialogue avancé, voix naturelle et audio en temps réel pour des appels sortants fluides à grande échelle.',explore:'Voir les produits',live:'Voir le fonctionnement',rail:['Produits','Appel en direct','Cas d’usage','Déploiement']},
   de:{menu:'Menü',close:'Schließen',products:'Produkte',how:'So funktioniert es',solutions:'Lösungen',deployment:'Bereitstellung',demo:'Demo anfragen',book:'Demo anfragen',watch:'Demo ansehen',login:'Konsolen-Login',themeLight:'Helles Design verwenden',themeDark:'Dunkles Design verwenden',language:'Sprache',eyebrow:'KI-GESTÜTZTE OUTBOUND-TELEFONIE',title:['Outbound-','Anrufe, die','zuhören.'],summary:'Moderne Dialogmodelle, natürliche Stimmen und Echtzeit-Audio für überzeugende Outbound-Gespräche in großem Maßstab.',explore:'Produkte ansehen',live:'Ablauf ansehen',rail:['Produkte','Live-Anruf','Anwendungsfälle','Bereitstellung']},
@@ -79,42 +76,26 @@ function Nav({locale,setLocale,theme,setTheme,copy}){ const t=useLocaleText();
   </header>
 }
 
-function ProductMosaic(){ const t=useLocaleText();
-  const ref=useRef(null)
-  const move=e=>{const r=ref.current?.getBoundingClientRect();if(!r)return;ref.current.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));ref.current.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3))}
-  return <div ref={ref} className="v4-engine product-mosaic" onPointerMove={move} role="group" aria-label={t("How Voxcall runs an outbound conversation")}>
-    <div className="mosaic-grid">
-      <article className="mosaic-card mosaic-customer">
-        <img src={customerCall} width="1122" height="1402" fetchPriority="high" decoding="async" alt={t("Customer speaking with an AI outbound agent by phone")}/>
-        <div className="mosaic-shade"/>
-        <header><span>{t("LIVE OUTBOUND CALL")}</span><b>{t("Natural conversation")}</b></header>
-        <div className="call-caption"><i/><span>{t("Caller speaking")}</span><time>{t("00:38")}</time></div>
-      </article>
-      <article className="mosaic-card mosaic-voice">
-        <header><span>{t("END-TO-END VOICE")}</span><b>{t("Listen. Reason. Speak.")}</b></header>
-        <div className="voice-transcript"><span>{t("Caller asks for clarification")}</span><b>{t("INTERRUPTION READY")}</b><span>{t("Context stays attached to the live conversation.")}</span></div>
-        <div className="mosaic-wave voice-envelope" aria-hidden="true">{t(Array.from({length:38},(_,i)=>{const amplitude=Math.round(7+Math.abs(Math.sin(i*1.73)*Math.cos(i*.41))*38);return <i key={i} style={{'--bar':i,'--amp':amplitude,'--speed':`${.72+(i%6)*.09}s`}}/>}))}<b/></div>
-        <div className="voice-state"><span>{t("STREAMING")}</span><span>{t("RESPONSE READY")}</span></div>
-      </article>
-      <article className="mosaic-card mosaic-operations">
-        <img className="operations-backdrop" src={operationsReview} width="1702" height="924" loading="lazy" decoding="async" alt={t("")} aria-hidden="true"/>
-        <img className="operations-focus" src={operationsReview} width="1702" height="924" loading="lazy" decoding="async" alt={t("Operations manager reviewing an outbound campaign")}/>
-        <div className="mosaic-shade"/>
-        <header><span>{t("CAMPAIGN OPERATIONS")}</span><b>{t("Schedule, monitor and retry")}</b></header>
-        <div className="campaign-status"><span><i/>{t("Calling")}</span><span><i/>{t("Follow-up")}</span><span><i/>{t("Human review")}</span></div>
-      </article>
-      <article className="mosaic-card mosaic-language">
-        <img src={multilingualService} width="1536" height="1024" loading="lazy" decoding="async" alt={t("Multilingual customer service conversation")}/>
-        <div className="mosaic-shade"/>
-        <header><span>{t("MULTILINGUAL SERVICE")}</span><b>{t("Continue in the caller’s language")}</b></header>
-        <div className="language-pills"><span>{t("EN")}</span><span>{t("ES")}</span><span>{t("FR")}</span></div>
-      </article>
-      <article className="mosaic-card mosaic-outcome">
-        <header><span>{t("CALL OUTCOME")}</span><b>{t("Evidence your team can use")}</b></header>
-        <div className="outcome-summary"><span>{t("RESULT")}</span><strong>{t("Qualified interest")}</strong><small>{t("Follow-up requested")}</small></div>
-        <div className="outcome-route" aria-hidden="true"><i/><i/><i/><b/></div>
-        <ul><li><i/>{t("Intent captured")}</li><li><i/>{t("Follow-up agreed")}</li><li><i/>{t("Recording saved")}</li></ul>
-      </article>
+function HeroConsole(){ const t=useLocaleText();
+  return <div className="v4-engine hero-console" role="group" aria-label={t("Voxcall console — a live outbound call")}>
+    <div className="hc-window">
+      <header className="hc-head"><span className="hc-brand"><i aria-hidden="true"/>{t("VOXCALL CONSOLE")}</span><span className="hc-live"><i aria-hidden="true"/>{t("LIVE CALL")} · {t("00:38")}</span></header>
+      <div className="hc-body">
+        <div className="hc-call">
+          <div className="hc-call-meta"><span>{t("LOAN SERVICE FOLLOW-UP")}</span><b>{t("+63 · Tagalog")}</b></div>
+          <div className="hc-wave" aria-hidden="true">{t(Array.from({length:38},(_,i)=>{const h=Math.round(12+Math.abs(Math.sin(i*1.73)*Math.cos(i*.41))*46);return <i key={i} style={{'--h':`${h}px`,'--d':`${(i%7)*.13}s`}}/>}))}</div>
+          <div className="hc-transcript">
+            <p className="hc-line"><span>{t("CUSTOMER")}</span>{t("“I can’t talk right now — could you call back later?”")}</p>
+            <p className="hc-line hc-agent"><span>{t("VOXCALL AI")}</span>{t("“Of course — I’ll book tonight at 7 and text you the details first.”")}</p>
+            <p className="hc-line"><span>{t("CUSTOMER")}</span>{t("“That works for me.”")}</p>
+          </div>
+        </div>
+        <aside className="hc-side">
+          <div className="hc-outcome"><span>{t("CALL OUTCOME")}</span><strong>{t("Follow-up confirmed")}</strong><ul><li>{t("Intent captured")}</li><li>{t("Callback booked · 19:00")}</li><li>{t("Recording & transcript saved")}</li></ul></div>
+          <div className="hc-stats"><div><b>{t("1,248")}</b><span>{t("Calls today")}</span></div><div><b>{t("46%")}</b><span>{t("Connected")}</span></div><div><b>{t("132")}</b><span>{t("Qualified")}</span></div></div>
+        </aside>
+      </div>
+      <footer className="hc-foot"><span>{t("PERSONAL AGENT ACCESS")}</span><p>{t("One API key connects Voxcall to Muse and other AI assistants — run global outbound by conversation.")}</p></footer>
     </div>
   </div>
 }
@@ -132,7 +113,7 @@ function HeroKineticTitle({lines}){ const t=useLocaleText();
   return <div ref={field} className="hero-title-field" onPointerMove={reduce?undefined:move} onPointerLeave={reduce?undefined:leave}><h1>{t(lines.map(line=><span key={line}>{t(line)}</span>))}</h1><canvas ref={canvas} aria-hidden="true"/></div>
 }
 
-function Hero({locale,setLocale,theme,setTheme}){ const t=useLocaleText();  const reduce=useReducedMotion(),copy=localeCopy[locale]||localeCopy.en; return <section className="v4-hero" id="top"><Nav locale={locale} setLocale={setLocale} theme={theme} setTheme={setTheme} copy={copy}/><div className="v4-dot-grid" aria-hidden="true"/><motion.div key={locale} className="v4-hero-copy" initial={reduce?false:{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.58,ease}}><span>{t(copy.eyebrow)}</span><HeroKineticTitle lines={copy.title}/><p className="hero-summary">{t(copy.summary)}</p><div><a href="#contact">{t(copy.book)} <Arrow/></a><a href="/demo">{t(copy.watch)}</a><a href="#operations">{t(copy.live)}</a></div></motion.div><ProductMosaic/><nav className="hero-rail" aria-label={t("Page journey")}>{t(copy.rail.map((item,index)=><a href={journeyLinks[index]} key={item}><span>{t(String(index+1).padStart(2,'0'))}</span>{t(item)}<Arrow/></a>))}</nav></section> }
+function Hero({locale,setLocale,theme,setTheme}){ const t=useLocaleText();  const reduce=useReducedMotion(),copy=localeCopy[locale]||localeCopy.en; return <section className="v4-hero" id="top"><Nav locale={locale} setLocale={setLocale} theme={theme} setTheme={setTheme} copy={copy}/><div className="v4-dot-grid" aria-hidden="true"/><motion.div key={locale} className="v4-hero-copy" initial={reduce?false:{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.58,ease}}><span>{t(copy.eyebrow)}</span><HeroKineticTitle lines={copy.title}/><p className="hero-summary">{t(copy.summary)}</p><div><a href="#contact">{t(copy.book)} <Arrow/></a><a href="/demo">{t(copy.watch)}</a></div><ul className="hero-facts">{t((copy.facts||localeCopy.en.facts).map(([value,label])=><li key={label}><b>{t(value)}</b><span>{t(label)}</span></li>))}</ul></motion.div><HeroConsole/><nav className="hero-rail" aria-label={t("Page journey")}>{t(copy.rail.map((item,index)=><a href={journeyLinks[index]} key={item}><span>{t(String(index+1).padStart(2,'0'))}</span>{t(item)}<Arrow/></a>))}</nav></section> }
 
 function FilmSection(){ const t=useLocaleText(); const src='/media/launch-bi2.mp4'; const poster='/media/poster-launch-bi2.jpg'; return <section className="v4-film" id="film"><header><span>{t("THE FILM")}</span><FragmentedHeading text={t('Voxcall in 38 seconds.')}/><p>{t("Why teams replace manual telesales with AI outbound — the whole story in one short film.")}</p></header><div className="film-frame"><video key={src} src={src} poster={poster} controls playsInline preload="none" aria-label={t("Voxcall brand film")}/></div></section> }
 function ChapterFrame({children,index,variant='stage'}){ const t=useLocaleText();
