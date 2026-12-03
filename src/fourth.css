@@ -1171,3 +1171,18 @@ html[data-theme="light"] .scenario-route-field text{fill:#515154}
 html[data-theme="light"] .scenario-route-field line{stroke:#0071e3}
 html[data-theme="light"] .scenario-route-status{background:#eef1f5;border-top:1px solid rgba(29,29,31,.08)}
 html[data-theme="light"] .scenario-route-status span{color:#515154}
+
+/* ===== Apple light layer 6: secondary-text sweep ===== */
+html[data-theme="light"] .instrument-readout,html[data-theme="light"] .instrument-readout *{color:#515154}
+html[data-theme="light"] .platform-screen summary{color:#0066cc}
+html[data-theme="light"] .module-diagram{border-color:rgba(29,29,31,.12);background-image:radial-gradient(circle,rgba(29,29,31,.1) 1px,transparent 1px)}
+html[data-theme="light"] .module-goal{color:#0066cc}
+html[data-theme="light"] .evidence-stage-nav button p{color:#515154}
+html[data-theme="light"] .evidence-workbench>footer span{color:#515154}
+html[data-theme="light"] .scenario-route-head span,html[data-theme="light"] .scenario-route-head small,html[data-theme="light"] .scenario-route-head p{color:#515154}
+html[data-theme="light"] .scenario-route-head strong{color:#1d1d1f}
+html[data-theme="light"] .v4-scenarios>nav button small{color:#515154}
+html[data-theme="light"] .scenario-route-field text{paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round}
+html[data-theme="light"] .scenario-route-status{padding-right:36px}
+html[data-theme="light"] .operation-signal g path{stroke:#0071e3}
+html[data-theme="light"] .operation-signal g.is-current path{stroke:#ffffff}
