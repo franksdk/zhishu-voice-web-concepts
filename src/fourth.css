@@ -1097,3 +1097,54 @@ html[data-theme="light"] .evidence-workbench p{color:#c3d2e8}
 html[data-theme="light"] .evidence-stage-nav button span{color:#a9c2e8}
 html[data-theme="light"] .platform-screen small{color:#b9c9e2}
 html[data-theme="light"] .footer-conversion>p,html[data-theme="light"] .footer-conversion small{color:#3a3a3c}
+
+/* ===== Apple light layer 4: all four diagram panels lightened (user decision) ===== */
+html[data-theme="light"] .platform-screen{background:#ffffff;color:#1d1d1f;box-shadow:0 30px 70px rgba(0,0,0,.1)}
+html[data-theme="light"] .platform-screen article>header{border-color:rgba(29,29,31,.1)}
+html[data-theme="light"] .platform-screen article>header span{color:#0066cc}
+html[data-theme="light"] .platform-screen small{color:#6e6e73}
+html[data-theme="light"] .task-matrix rect{fill:rgba(0,113,227,.06);stroke:rgba(0,113,227,.35)}
+html[data-theme="light"] .task-matrix rect.is-active{fill:rgba(0,113,227,.3);stroke:#0071e3}
+html[data-theme="light"] .product-instrument{background:linear-gradient(180deg,#ffffff,#f5f5f7);border-color:rgba(29,29,31,.12);color:#1d1d1f}
+html[data-theme="light"] .instrument-guide{stroke:rgba(29,29,31,.12)}
+html[data-theme="light"] .instrument-dot{fill:#0071e3}
+html[data-theme="light"] .instrument-core{fill:#0071e3;stroke:#ffffff}
+html[data-theme="light"] .instrument-core-glow{fill:rgba(0,113,227,.18)}
+html[data-theme="light"] .v4-operations .product-instrument text,html[data-theme="light"] .platform-screen .product-instrument text{fill:#515154}
+html[data-theme="light"] .v4-operations .instrument-caption,html[data-theme="light"] .platform-screen .instrument-caption{fill:#6e6e73}
+html[data-theme="light"] .signal-guide{stroke:rgba(29,29,31,.15)}
+html[data-theme="light"] .signal-live{stroke:#0071e3}
+html[data-theme="light"] .signal-current{stroke:#4da3ff}
+html[data-theme="light"] .signal-aura{stroke:rgba(0,113,227,.25)}
+html[data-theme="light"] .signal-packet{fill:#0071e3;stroke:#ffffff}
+html[data-theme="light"] .signal-response{stroke:rgba(0,113,227,.7)}
+html[data-theme="light"] .decision-orbit{stroke:rgba(0,113,227,.4)}
+html[data-theme="light"] .orbit-inner{stroke:rgba(0,113,227,.25)}
+html[data-theme="light"] .evidence-workbench{background:#ffffff;color:#1d1d1f;box-shadow:0 24px 60px rgba(0,0,0,.08)}
+html[data-theme="light"] .evidence-workbench>header{border-color:rgba(29,29,31,.1)}
+html[data-theme="light"] .evidence-workbench>header span,html[data-theme="light"] .evidence-workbench>footer span{color:#6e6e73}
+html[data-theme="light"] .evidence-workbench>header strong{color:#1d1d1f}
+html[data-theme="light"] .evidence-workbench>header small{color:#515154}
+html[data-theme="light"] .evidence-workbench p{color:#515154}
+html[data-theme="light"] .evidence-workbench>footer{border-color:rgba(29,29,31,.1);background:#f5f5f7}
+html[data-theme="light"] .evidence-stage-nav{border-color:rgba(29,29,31,.1)}
+html[data-theme="light"] .evidence-stage-nav button{border-color:rgba(29,29,31,.08)}
+html[data-theme="light"] .evidence-stage-nav button span{color:#0066cc}
+html[data-theme="light"] .evidence-stage-nav h3{color:#1d1d1f}
+html[data-theme="light"] .lifecycle-plot{background:transparent}
+html[data-theme="light"] .lifecycle-active-segment{stroke:#0071e3}
+html[data-theme="light"] .lifecycle-runner{fill:#0071e3}
+html[data-theme="light"] .lifecycle-readout{background:rgba(255,255,255,.92);border-color:rgba(29,29,31,.12);color:#1d1d1f;box-shadow:0 14px 34px rgba(0,0,0,.1)}
+html[data-theme="light"] .lifecycle-legend{color:#515154}
+html[data-theme="light"] #lifecycleStroke stop:last-child{stop-color:#4da3ff}
+html[data-theme="light"] .scenario-route-field{background:radial-gradient(circle at 72% 18%,#ffffff,#f0f4fa 55%,#e8eef7);color:#1d1d1f}
+html[data-theme="light"] .scenario-route-head{border-color:rgba(29,29,31,.1)}
+html[data-theme="light"] .scenario-contour{stroke:rgba(0,113,227,.22)}
+html[data-theme="light"] .scenario-route-line{stroke:#0071e3}
+html[data-theme="light"] .scenario-route-glow{stroke:rgba(0,113,227,.16)}
+html[data-theme="light"] .scenario-result-block{fill:rgba(0,113,227,.14);stroke:#0071e3}
+html[data-theme="light"] .scenario-packet{fill:#0071e3}
+html[data-theme="light"] .scenario-node-orbit{fill:rgba(0,113,227,.05);stroke:rgba(0,113,227,.3)}
+html[data-theme="light"] .scenario-node-ring{fill:#ffffff;stroke:#0071e3}
+html[data-theme="light"] .scenario-node-core{fill:#0071e3}
+html[data-theme="light"] .scenario-node-index{fill:#515154}
