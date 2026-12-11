@@ -1232,3 +1232,14 @@ html[data-theme="light"] .lifecycle-legend span:before{border-color:#1d1d1f}
 .live-demo-privacy{display:block;margin-top:22px;font-size:.8rem;opacity:.6}
 @media(max-width:1060px){.v4-live-demo>header{grid-template-columns:1fr}.live-demo-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.v4-live-demo{padding:76px 22px 88px}.live-demo-grid{grid-template-columns:1fr}}
+
+/* Live demo v2: in-card transcript, mic meter, hints (2026-12-11) */
+.live-demo-headphones{margin:clamp(28px,4vw,44px) 0 0;font-weight:650;color:var(--b)}
+.live-demo-grid{margin-top:22px}
+.live-demo-speak{font-weight:700;color:var(--b);opacity:1!important}
+.live-demo-panel{margin-top:6px;padding:16px 0 2px;border:0;border-top:1px solid var(--l);border-radius:0;box-shadow:none;background:transparent}
+.live-demo-meter{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:.78rem;font-weight:650}
+.live-demo-meter>div{flex:1;height:8px;border-radius:999px;background:oklch(16% .025 248/.08);overflow:hidden}
+.live-demo-meter i{display:block;height:100%;border-radius:999px;background:var(--b);transition:width .1s linear}
+.live-demo-transcript{max-height:260px}
+.live-demo-zh{display:block;margin-top:4px;opacity:.65;font-size:.86em}

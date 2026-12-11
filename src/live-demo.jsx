@@ -11,12 +11,12 @@ import { useLocaleText } from './i18n'
 // from the shared realtime session (#219).
 
 const DEMO_AGENTS = [
-  { id: 'kehuyanshi_zh_collection_rt_v2', name: 'Mary · Finance collections', scene: 'Chinese · payment reminder', hint: 'Stay silent for 5 seconds — she moves to the next point on her own.' },
-  { id: 'kehuyanshi_zh_gaming_rt_v1', name: 'Xiaolin · Game invites', scene: 'Chinese · new-player offer', hint: 'Interrupt her mid-sentence. She picks up where you left off.' },
-  { id: 'kehuyanshi_en_collection_rt_v1', name: 'Emma · Finance collections', scene: 'English · payment reminder', hint: 'Ask about the deadline, then change the subject.' },
-  { id: 'kehuyanshi_en_gaming_rt_v1', name: 'Mia · Game invites', scene: 'English · new-player offer', hint: 'Say nothing at all — watch her keep the conversation going.' },
-  { id: 'kehuyanshi_es_collection_rt_v1', name: 'Lucía · Finance collections', scene: 'Spanish · payment reminder', hint: 'Interrupt her and ask what happens if you pay late.' },
-  { id: 'kehuyanshi_es_gaming_rt_v1', name: 'Valentina · Game invites', scene: 'Spanish · new-player offer', hint: 'Ask about the bonus twice. She will not repeat herself word for word.' },
+  { id: 'kehuyanshi_zh_collection_rt_v3', name: 'Mary · Finance collections', scene: 'Chinese · payment reminder', hint: 'Stay silent for 5 seconds — she moves to the next point on her own.' },
+  { id: 'kehuyanshi_zh_gaming_rt_v2', name: 'Xiaolin · Game invites', scene: 'Chinese · new-player offer', hint: 'Interrupt her mid-sentence. She picks up where you left off.' },
+  { id: 'kehuyanshi_en_collection_rt_v2', name: 'Emma · Finance collections', scene: 'English · payment reminder', hint: 'Ask about the deadline, then change the subject.', speak: 'Please speak English with her.' },
+  { id: 'kehuyanshi_en_gaming_rt_v2', name: 'Mia · Game invites', scene: 'English · new-player offer', hint: 'Say nothing at all — watch her keep the conversation going.', speak: 'Please speak English with her.' },
+  { id: 'kehuyanshi_es_collection_rt_v2', name: 'Lucía · Finance collections', scene: 'Spanish · payment reminder', hint: 'Interrupt her and ask what happens if you pay late.', speak: 'Please speak Spanish with her.' },
+  { id: 'kehuyanshi_es_gaming_rt_v2', name: 'Valentina · Game invites', scene: 'Spanish · new-player offer', hint: 'Ask about the bonus twice. She will not repeat herself word for word.', speak: 'Please speak Spanish with her.' },
 ]
 
 function pcm16(floats, inRate) {
@@ -50,6 +50,7 @@ export function LiveDemo() {
   const [elapsed, setElapsed] = useState(0)
   const [audioState, setAudioState] = useState('')
   const [showResume, setShowResume] = useState(false)
+  const [micLevel, setMicLevel] = useState(0)
   const sess = useRef(null)
   const boxRef = useRef(null)
 
@@ -123,6 +124,8 @@ export function LiveDemo() {
     sess.current = null
     clearInterval(s.timer)
     clearInterval(s.pumpTimer)
+    clearInterval(s.meterTimer)
+    setMicLevel(0)
     try { s.capNode && s.capNode.disconnect() } catch {}
     try { s.src && s.src.disconnect() } catch {}
     s.stream.getTracks().forEach(tr => tr.stop())
@@ -205,6 +208,20 @@ export function LiveDemo() {
 
     const src = ctx.createMediaStreamSource(stream)
     s.src = src
+    // Mic level meter: phone-speaker echo cancellation can eat the
+    // visitor's voice, so show them plainly whether they are heard.
+    try {
+      const analyser = ctx.createAnalyser()
+      analyser.fftSize = 512
+      src.connect(analyser)
+      const buf = new Uint8Array(analyser.fftSize)
+      s.meterTimer = setInterval(() => {
+        analyser.getByteTimeDomainData(buf)
+        let peak = 0
+        for (let i = 0; i < buf.length; i++) peak = Math.max(peak, Math.abs(buf[i] - 128) / 128)
+        setMicLevel(Math.min(1, peak * 2.2))
+      }, 100)
+    } catch {}
     const sendPcm = (floats) => { if (ws.readyState === 1) ws.send(pcm16(floats, ctx.sampleRate)) }
     if (ctx.audioWorklet) {
       const code = `class Cap extends AudioWorkletProcessor { process(inputs) { const ch = inputs[0] && inputs[0][0]; if (ch) this.port.postMessage(ch.slice(0)); return true; } } registerProcessor("demo-cap", Cap);`
@@ -238,10 +255,14 @@ export function LiveDemo() {
         // queued here — hold the line until playback reaches the end of
         // the audio queued at its arrival (interrupt/end reveals all).
         const line = m.role === 'user'
-          ? { role: 'user', text: m.text || '', hidden: false, at: 0 }
-          : { role: 'assistant', text: m.text || '', hidden: true, at: queueEnd() }
+          ? { role: 'user', text: m.text || '', hidden: false, at: 0, seq: m.seq }
+          : { role: 'assistant', text: m.text || '', hidden: true, at: queueEnd(), seq: m.seq }
         setLines(prev => [...prev, line])
         pump()
+      } else if (m.type === 'transcript_zh') {
+        // Chinese gloss for non-Chinese demos, matched by seq; arrives
+        // after the line itself and never blocks it.
+        setLines(prev => prev.map(l => (l.seq === m.seq ? { ...l, zh: m.text } : l)))
       } else if (m.type === 'interrupt') {
         interrupt()
       } else if (m.type === 'error') {
@@ -286,49 +307,59 @@ export function LiveDemo() {
         <h2>{t('Talk to an agent. Right now, in your browser.')}</h2>
         <p>{t('Six production-style agents, live. Pick one, allow the microphone, and talk — interrupt it, go silent, change the subject. Each demo runs up to 3 minutes.')}</p>
       </header>
+      <p className="live-demo-headphones">{t('Headphones recommended — on speakerphone, echo cancellation can swallow your voice.')}</p>
       <div className="live-demo-grid">
         {DEMO_AGENTS.map((agent, i) => (
-          <article key={agent.id} className={active === i && busy ? 'is-live' : ''}>
+          <article key={agent.id} className={active === i && phase !== 'idle' ? 'is-live' : ''}>
             <span>{t(agent.scene)}</span>
             <h3>{t(agent.name)}</h3>
             <p>{t(agent.hint)}</p>
-            <button type="button" disabled={busy} onClick={() => start(i)}>
-              {active === i && phase === 'connecting' ? t('Connecting…') : t('Talk now')}
-            </button>
+            {agent.speak && <p className="live-demo-speak">{t(agent.speak)}</p>}
+            {!(active === i && busy) && (
+              <button type="button" disabled={busy} onClick={() => start(i)}>
+                {active === i && phase === 'connecting' ? t('Connecting…') : t('Talk now')}
+              </button>
+            )}
+            {active === i && phase !== 'idle' && (
+              <div className="live-demo-panel">
+                <div className="live-demo-bar">
+                  <span>{status}</span>
+                  {phase === 'live' && <span className="live-demo-timer">{mm} / 3:00</span>}
+                  {audioState && <span className="live-demo-audio">{`audio: ${audioState}`}</span>}
+                  {showResume && (
+                    <button type="button" onClick={() => {
+                      const s = sess.current
+                      if (s) { unlockAudio(s.ctx); setTimeout(() => setShowResume(s.ctx.state !== 'running'), 300) }
+                    }}>{t('Tap to restore sound')}</button>
+                  )}
+                  {busy && <button type="button" className="live-demo-end" onClick={() => endDemo(true)}>{t('End demo')}</button>}
+                </div>
+                {busy && (
+                  <div className="live-demo-meter" aria-label={t('Your microphone level')}>
+                    <span>{t('Your voice')}</span>
+                    <div><i style={{ width: `${Math.round(micLevel * 100)}%` }} /></div>
+                  </div>
+                )}
+                <div className="live-demo-transcript" ref={boxRef}>
+                  {lines.filter(l => !l.hidden).map((l, j) => (
+                    <div key={j} className={l.role}>
+                      <b>{l.role === 'user' ? t('You') : t('Agent')}:</b> {l.text}
+                      {l.zh && <small className="live-demo-zh">{l.zh}</small>}
+                    </div>
+                  ))}
+                </div>
+                {(phase === 'ended' || phase === 'error') && (
+                  <div className="live-demo-cta">
+                    <strong>{t('Want this on your own calls?')}</strong>
+                    <a href="https://t.me/frankskd" target="_blank" rel="noreferrer" onClick={() => cta('telegram')}>{t('Book a pilot on Telegram')}</a>
+                    <a href="https://wa.me/85298408659" target="_blank" rel="noreferrer" onClick={() => cta('whatsapp')}>{t('Chat on WhatsApp')}</a>
+                  </div>
+                )}
+              </div>
+            )}
           </article>
         ))}
       </div>
-      {(phase !== 'idle') && (
-        <div className="live-demo-panel">
-          <div className="live-demo-bar">
-            <strong>{active >= 0 ? t(DEMO_AGENTS[active].name) : ''}</strong>
-            <span>{status}</span>
-            {phase === 'live' && <span className="live-demo-timer">{mm} / 3:00</span>}
-            {audioState && <span className="live-demo-audio">{`audio: ${audioState}`}</span>}
-            {showResume && (
-              <button type="button" onClick={() => {
-                const s = sess.current
-                if (s) { unlockAudio(s.ctx); setTimeout(() => setShowResume(s.ctx.state !== 'running'), 300) }
-              }}>{t('Tap to restore sound')}</button>
-            )}
-            {busy && <button type="button" className="live-demo-end" onClick={() => endDemo(true)}>{t('End demo')}</button>}
-          </div>
-          <div className="live-demo-transcript" ref={boxRef}>
-            {lines.filter(l => !l.hidden).map((l, i) => (
-              <div key={i} className={l.role}>
-                <b>{l.role === 'user' ? t('You') : t('Agent')}:</b> {l.text}
-              </div>
-            ))}
-          </div>
-          {(phase === 'ended' || phase === 'error') && (
-            <div className="live-demo-cta">
-              <strong>{t('Want this on your own calls?')}</strong>
-              <a href="https://t.me/frankskd" target="_blank" rel="noreferrer" onClick={() => cta('telegram')}>{t('Book a pilot on Telegram')}</a>
-              <a href="https://wa.me/85298408659" target="_blank" rel="noreferrer" onClick={() => cta('whatsapp')}>{t('Chat on WhatsApp')}</a>
-            </div>
-          )}
-        </div>
-      )}
       <small className="live-demo-privacy">{t('Demo conversations are transcribed to improve quality and deleted within 7 days. No audio is recorded. Brands in the demos are fictional.')}</small>
     </section>
   )
