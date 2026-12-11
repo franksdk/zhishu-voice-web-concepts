@@ -13,8 +13,8 @@ import { useLocaleText } from './i18n'
 const DEMO_AGENTS = [
   { id: 'kehuyanshi_zh_collection_rt_v4', name: 'Mary · Finance collections', scene: 'Chinese · payment reminder', hint: 'Stay silent for 5 seconds — she moves to the next point on her own.' },
   { id: 'kehuyanshi_zh_gaming_rt_v3', name: 'Xiaolin · Game invites', scene: 'Chinese · new-player offer', hint: 'Interrupt her mid-sentence. She picks up where you left off.' },
-  { id: 'kehuyanshi_en_collection_rt_v2', name: 'Emma · Finance collections', scene: 'English · payment reminder', hint: 'Ask about the deadline, then change the subject.', speak: 'Please speak English with her.' },
-  { id: 'kehuyanshi_en_gaming_rt_v2', name: 'Mia · Game invites', scene: 'English · new-player offer', hint: 'Say nothing at all — watch her keep the conversation going.', speak: 'Please speak English with her.' },
+  { id: 'kehuyanshi_en_collection_rt_v3', name: 'Emma · Finance collections', scene: 'English · payment reminder', hint: 'Ask about the deadline, then change the subject.', speak: 'Please speak English with her.' },
+  { id: 'kehuyanshi_en_gaming_rt_v3', name: 'Mia · Game invites', scene: 'English · new-player offer', hint: 'Say nothing at all — watch her keep the conversation going.', speak: 'Please speak English with her.' },
   { id: 'kehuyanshi_es_collection_rt_v2', name: 'Lucía · Finance collections', scene: 'Spanish · payment reminder', hint: 'Interrupt her and ask what happens if you pay late.', speak: 'Please speak Spanish with her.' },
   { id: 'kehuyanshi_es_gaming_rt_v2', name: 'Valentina · Game invites', scene: 'Spanish · new-player offer', hint: 'Ask about the bonus twice. She will not repeat herself word for word.', speak: 'Please speak Spanish with her.' },
 ]
