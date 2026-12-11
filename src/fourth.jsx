@@ -7,6 +7,7 @@ import { campaignOperations, deliveryFacts, deploymentModes, governanceCapabilit
 import specialist from './assets/people/operational-specialist.webp'
 import './global.css'
 import './fourth.css'
+import { LiveDemo } from './live-demo'
 
 // Recordings are local-only assets; a fresh checkout must also build without them.
 const localDemoAudio = import.meta.glob('./assets/audio/*.mp3', { eager:true, query:'?url', import:'default' })
@@ -408,6 +409,6 @@ function Fourth(){
   const[theme,setTheme]=useState(()=>{try{return localStorage.getItem('voxcall-theme')||'light'}catch{return'light'}})
   useEffect(()=>{document.documentElement.lang=locale;document.title=locale==='zh-CN'?'Voxcall | 企业 AI 智能外呼':'Voxcall | Enterprise AI Outbound Calling';try{localStorage.setItem('zhishu-locale',locale)}catch{}},[locale])
   useEffect(()=>{document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;try{localStorage.setItem('voxcall-theme',theme)}catch{}},[theme])
-  return <LanguageContext.Provider value={locale}><main className="v4"><ChapterFrame index={0} variant="stage"><Hero locale={locale} setLocale={setLocale} theme={theme} setTheme={setTheme}/></ChapterFrame><ChapterFrame index={1} variant="push-left"><FilmSection/></ChapterFrame><ChapterFrame index={2} variant="push-left"><Platform/></ChapterFrame><ChapterFrame index={3} variant="curtain"><CampaignOperations/></ChapterFrame><ChapterFrame index={4} variant="push-right"><LiveCall/></ChapterFrame><ChapterFrame index={5} variant="push-left"><VoiceDemos/></ChapterFrame><ChapterFrame index={6} variant="zoom"><Scenarios/></ChapterFrame><Control/><GeometryFooter/></main></LanguageContext.Provider>
+  return <LanguageContext.Provider value={locale}><main className="v4"><ChapterFrame index={0} variant="stage"><Hero locale={locale} setLocale={setLocale} theme={theme} setTheme={setTheme}/></ChapterFrame><ChapterFrame index={1} variant="push-left"><LiveDemo/></ChapterFrame><ChapterFrame index={2} variant="push-left"><FilmSection/></ChapterFrame><ChapterFrame index={3} variant="push-left"><Platform/></ChapterFrame><ChapterFrame index={4} variant="curtain"><CampaignOperations/></ChapterFrame><ChapterFrame index={5} variant="push-right"><LiveCall/></ChapterFrame><ChapterFrame index={6} variant="push-left"><VoiceDemos/></ChapterFrame><ChapterFrame index={7} variant="zoom"><Scenarios/></ChapterFrame><Control/><GeometryFooter/></main></LanguageContext.Provider>
 }
 createRoot(document.getElementById('root')).render(<Fourth/>)
