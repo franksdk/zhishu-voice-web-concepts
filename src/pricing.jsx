@@ -87,7 +87,7 @@ export function PricingSection() {
 export function FaqSection() {
   const t = useLocaleText()
   const locale = useContext(LanguageContext)
-  const zh = String(locale).indexOf('zh') === 0
+  const suffix = { 'zh-CN': 'Zh', es: 'Es', fr: 'Fr', de: 'De', ja: 'Ja' }[locale] || ''
   return (
     <section className="v4-faq" id="faq">
       <header>
@@ -100,8 +100,8 @@ export function FaqSection() {
       <div className="faq-list">
         {FAQ_ITEMS.map(item => (
           <details key={item.q}>
-            <summary>{zh ? item.qZh : item.q}</summary>
-            <p>{zh ? item.aZh : item.a}</p>
+            <summary>{item['q' + suffix] || item.q}</summary>
+            <p>{item['a' + suffix] || item.a}</p>
           </details>
         ))}
       </div>

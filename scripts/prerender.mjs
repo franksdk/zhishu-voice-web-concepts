@@ -130,8 +130,8 @@ function proofSummary(code) {
 }
 
 function faqFor(code) {
-  const zh = code === 'zh-CN'
-  return FAQ_ITEMS.map(i => ({ q: zh ? i.qZh : i.q, a: zh ? i.aZh : i.a }))
+  const suffix = { 'zh-CN': 'Zh', es: 'Es', fr: 'Fr', de: 'De', ja: 'Ja' }[code] || ''
+  return FAQ_ITEMS.map(i => ({ q: i['q' + suffix] || i.q, a: i['a' + suffix] || i.a }))
 }
 
 function staticBody(locale) {
@@ -203,4 +203,110 @@ for (const locale of LOCALES) {
     writeFileSync(join(dist, 'index.html'), html)
   }
   console.log(`prerender: ${locale.path} (${html.length} bytes)`)
+}
+
+// ---- Batch 2: static landing pages + sitemap/llms regeneration ----
+import { PAGES } from '../src/pages-data.mjs'
+
+const fmtRate = v => `$${Number(v.toFixed(3))}`
+function priceTable(onlyCode) {
+  const rows = COUNTRIES.filter(c => !onlyCode || c.code === onlyCode).map(c =>
+    `<tr><td>${c.name}</td><td>$${AI_RATE.toFixed(2)}/min</td><td>${fmtRate(c.lineRate)}/min</td><td><strong>${fmtRate(AI_RATE + c.lineRate)}/min</strong></td></tr>`).join('')
+  return `<table><thead><tr><th>Market</th><th>AI</th><th>Line</th><th>All-in</th></tr></thead><tbody>${rows}</tbody></table>`
+}
+const PAGE_CSS = `body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#f5f5f7;color:#1d1d1f;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:48px 24px 72px}
+nav a{color:#0066cc;text-decoration:none;font-weight:600}
+h1{font-size:40px;line-height:1.12;letter-spacing:-.02em;margin:28px 0 16px}
+h2{font-size:24px;letter-spacing:-.01em;margin:36px 0 8px}
+p{font-size:17px;color:#333}
+table{border-collapse:collapse;width:100%;margin:16px 0;background:#fff;border-radius:12px;overflow:hidden}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid #e5e5ea;font-size:15px}
+.cta{margin-top:40px;padding:24px;background:#fff;border-radius:16px}
+.cta a{display:inline-block;margin:4px 8px 4px 0;padding:10px 18px;border-radius:999px;background:#0071e3;color:#fff;text-decoration:none;font-weight:600}
+.cta a.alt{background:#e8e8ed;color:#1d1d1f}
+footer{margin-top:48px;font-size:14px;color:#6e6e73}
+footer a{color:#0066cc;text-decoration:none}`
+function pageHtml(p) {
+  const url = `${SITE}/${p.slug}/`
+  const showTable = ['language', 'vs', 'pricing'].includes(p.kind)
+  const ld = {
+    '@context': 'https://schema.org', '@type': 'WebPage',
+    name: p.title, description: p.desc, url,
+    isPartOf: { '@type': 'WebSite', name: 'Voxcall', url: SITE },
+  }
+  const faqLd = {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faqFor('en').slice(0, 5).map(i => ({
+      '@type': 'Question', name: i.q,
+      acceptedAnswer: { '@type': 'Answer', text: i.a },
+    })),
+  }
+  return `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="${esc(p.desc)}">
+    <meta name="theme-color" content="#f5f5f7">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Voxcall">
+    <meta property="og:title" content="${esc(p.title)}">
+    <meta property="og:description" content="${esc(p.desc)}">
+    <meta property="og:url" content="${url}">
+    <meta name="twitter:card" content="summary">
+    <title>${esc(p.title)}</title>
+    <link rel="icon" href="/favicon.svg">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="canonical" href="${url}">
+    <script type="application/ld+json">${JSON.stringify(ld)}</script>
+    <script type="application/ld+json">${JSON.stringify(faqLd)}</script>
+    <style>${PAGE_CSS}</style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="/">VOXCALL</a> · <a href="/#live-demo">Live demo</a> · <a href="/#pricing">Pricing</a> · <a href="/#faq">FAQ</a></nav>
+      <h1>${esc(p.h1)}</h1>
+      <p>${esc(p.intro)}</p>
+      ${p.zh ? `<p lang="zh-CN">${esc(p.zh)}</p>` : ''}
+      ${showTable ? `<h2>All-in pricing</h2>${priceTable(p.market)}<p>AI time $${AI_RATE.toFixed(2)}/min (public SaaS pricing) plus per-market line. <a href="/#pricing">Calculator</a> · <a href="/pricing-sheet/">Price sheet</a></p>` : ''}
+      ${p.sections.map(([h, body]) => `<section><h2>${esc(h)}</h2><p>${body}</p></section>`).join('\n      ')}
+      <div class="cta">
+        <h2>Talk to us</h2>
+        <p>Bring one call your team handles every day. We configure it, pilot it on a slice of your list, and review the recordings with you.</p>
+        <a href="https://t.me/frankskd">Telegram</a>
+        <a class="alt" href="https://wa.me/85298408659">WhatsApp</a>
+        <a class="alt" href="mailto:frank@voxcall.net">frank@voxcall.net</a>
+        <a class="alt" href="/#live-demo">Live demo</a>
+      </div>
+      <footer>© 2026 Voxcall · AI outbound for finance &amp; gaming · <a href="/">Home</a> · <a href="/trust/">Trust</a> · <a href="/status/">Status</a> · <a href="/changelog/">Changelog</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></footer>
+    </main>
+  </body>
+</html>
+`
+}
+for (const p of PAGES) {
+  mkdirSync(join(dist, p.slug), { recursive: true })
+  writeFileSync(join(dist, p.slug, 'index.html'), pageHtml(p))
+  console.log(`prerender: /${p.slug}/`)
+}
+// Regenerate sitemap with locale homepages + landing pages + static pages.
+const alt = LOCALES.map(l => `    <xhtml:link rel="alternate" hreflang="${l.code}" href="${SITE}${l.path}"/>`).join('\n')
+  + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/"/>`
+const urls = [
+  ...LOCALES.map(l => `  <url><loc>${SITE}${l.path}</loc>\n${alt}\n  </url>`),
+  ...PAGES.map(p => `  <url><loc>${SITE}/${p.slug}/</loc></url>`),
+  ...['/demo', '/deployment.html', '/privacy.html', '/terms.html'].map(u => `  <url><loc>${SITE}${u}</loc></url>`),
+]
+writeFileSync(join(dist, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`)
+console.log(`prerender: sitemap.xml (${urls.length} urls)`)
+// Append landing pages to llms.txt (public copy already in dist).
+const llmsPath = join(dist, 'llms.txt')
+const llms = readFileSync(llmsPath, 'utf8')
+if (!llms.includes('## Pages')) {
+  const list = PAGES.map(p => `- ${p.title.split('|')[0].trim()}: ${SITE}/${p.slug}/`).join('\n')
+  writeFileSync(llmsPath, `${llms.trimEnd()}\n\n## Pages\n${list}\n`)
+  console.log('prerender: llms.txt pages appended')
 }
