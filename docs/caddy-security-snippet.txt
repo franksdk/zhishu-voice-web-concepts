@@ -1,0 +1,26 @@
+# Caddy security headers — PROPOSAL ONLY, not applied (batch 3, 2026-12-13)
+# For the voxcall.net site block in /opt/caddy/Caddyfile. Apply at deploy
+# time after tester review. NOTE: single-file bind mount — edit in place
+# (cat > file), never sed -i (inode swap leaves container on old file);
+# validate + reload via docker exec caddy.
+
+# --- add inside the voxcall.net site block ---
+header {
+	Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	X-Content-Type-Options "nosniff"
+	X-Frame-Options "SAMEORIGIN"
+}
+
+# REVIEW: X-Frame-Options SAMEORIGIN blocks third-party iframing of every
+# voxcall.net path, including /console and any embedded demo. Same-origin
+# embedding (our own pages) still works. If partners embed the demo or
+# console cross-origin, scope the header to the portal handle only:
+#
+#   handle {
+#       header X-Frame-Options "SAMEORIGIN"
+#       ... existing portal file_server ...
+#   }
+#
+# HSTS includeSubDomains: confirm no subdomain needs plain HTTP before
+# applying (console/demo/mcp all HTTPS today). No preload directive —
+# add only after a clean soak period, preload is hard to undo.

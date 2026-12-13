@@ -206,7 +206,8 @@ for (const locale of LOCALES) {
 }
 
 // ---- Batch 2: static landing pages + sitemap/llms regeneration ----
-import { PAGES } from '../src/pages-data.mjs'
+import { PAGES, RELATED } from '../src/pages-data.mjs'
+const BUILD_DATE = new Date().toISOString().slice(0, 10)
 
 const fmtRate = v => `$${Number(v.toFixed(3))}`
 function priceTable(onlyCode) {
@@ -254,7 +255,11 @@ function pageHtml(p) {
     <meta property="og:title" content="${esc(p.title)}">
     <meta property="og:description" content="${esc(p.desc)}">
     <meta property="og:url" content="${url}">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="${SITE}/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="${SITE}/og-image.png">
     <title>${esc(p.title)}</title>
     <link rel="icon" href="/favicon.svg">
     <link rel="icon" type="image/png" href="/favicon.png">
@@ -271,7 +276,9 @@ function pageHtml(p) {
       <p>${esc(p.intro)}</p>
       ${p.zh ? `<p lang="zh-CN">${esc(p.zh)}</p>` : ''}
       ${showTable ? `<h2>All-in pricing</h2>${priceTable(p.market)}<p>AI time $${AI_RATE.toFixed(2)}/min (public SaaS pricing) plus per-market line. <a href="/#pricing">Calculator</a> · <a href="/pricing-sheet/">Price sheet</a></p>` : ''}
+      ${p.compare ? `<h2>Side by side</h2><table><thead><tr><th></th><th>${esc(p.compare[0])}</th><th>Voxcall</th></tr></thead><tbody>${p.compare[1].map(([k, a, b]) => `<tr><td><strong>${esc(k)}</strong></td><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</tbody></table>` : ''}
       ${p.sections.map(([h, body]) => `<section><h2>${esc(h)}</h2><p>${body}</p></section>`).join('\n      ')}
+      <section><h2>Related</h2><ul>${(RELATED[p.slug] || []).map(([t, a]) => `<li><a href="/${t}/">${esc(a)}</a></li>`).join('')}</ul></section>
       <div class="cta">
         <h2>Talk to us</h2>
         <p>Bring one call your team handles every day. We configure it, pilot it on a slice of your list, and review the recordings with you.</p>
@@ -280,7 +287,7 @@ function pageHtml(p) {
         <a class="alt" href="mailto:frank@voxcall.net">frank@voxcall.net</a>
         <a class="alt" href="/#live-demo">Live demo</a>
       </div>
-      <footer>© 2026 Voxcall · AI outbound for finance &amp; gaming · <a href="/">Home</a> · <a href="/trust/">Trust</a> · <a href="/status/">Status</a> · <a href="/changelog/">Changelog</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></footer>
+      <footer>Updated ${BUILD_DATE} · © 2026 Voxcall · AI outbound for finance &amp; gaming · <a href="/">Home</a> · <a href="/trust/">Trust</a> · <a href="/status/">Status</a> · <a href="/changelog/">Changelog</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></footer>
     </main>
   </body>
 </html>
@@ -295,9 +302,9 @@ for (const p of PAGES) {
 const alt = LOCALES.map(l => `    <xhtml:link rel="alternate" hreflang="${l.code}" href="${SITE}${l.path}"/>`).join('\n')
   + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/"/>`
 const urls = [
-  ...LOCALES.map(l => `  <url><loc>${SITE}${l.path}</loc>\n${alt}\n  </url>`),
-  ...PAGES.map(p => `  <url><loc>${SITE}/${p.slug}/</loc></url>`),
-  ...['/demo', '/deployment.html', '/privacy.html', '/terms.html'].map(u => `  <url><loc>${SITE}${u}</loc></url>`),
+  ...LOCALES.map(l => `  <url><loc>${SITE}${l.path}</loc><lastmod>${BUILD_DATE}</lastmod>\n${alt}\n  </url>`),
+  ...PAGES.map(p => `  <url><loc>${SITE}/${p.slug}/</loc><lastmod>${BUILD_DATE}</lastmod></url>`),
+  ...['/demo', '/deployment.html', '/privacy.html', '/terms.html'].map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${BUILD_DATE}</lastmod></url>`),
 ]
 writeFileSync(join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`)
@@ -309,4 +316,37 @@ if (!llms.includes('## Pages')) {
   const list = PAGES.map(p => `- ${p.title.split('|')[0].trim()}: ${SITE}/${p.slug}/`).join('\n')
   writeFileSync(llmsPath, `${llms.trimEnd()}\n\n## Pages\n${list}\n`)
   console.log('prerender: llms.txt pages appended')
+}
+
+// llms-full.txt: expanded machine-readable summary (batch 3).
+{
+  const rates = COUNTRIES.map(c => `- ${c.name}: AI $${AI_RATE.toFixed(2)}/min + line ${fmtRate(c.lineRate)}/min = all-in ${fmtRate(AI_RATE + c.lineRate)}/min`).join('\n')
+  const pageText = PAGES.map(p => [
+    `## ${p.title.split('|')[0].trim()}`,
+    `URL: ${SITE}/${p.slug}/`,
+    p.intro,
+    ...p.sections.map(([h, b]) => `### ${h}\n${b.replace(/<!--[^>]*-->/g, '').trim()}`),
+  ].join('\n\n')).join('\n\n')
+  const faqText = faqFor('en').map(i => `Q: ${i.q}\nA: ${i.a}`).join('\n\n')
+  const full = `# Voxcall — full summary for AI assistants
+
+> AI outbound calling for finance and gaming. Real multi-turn voice conversations (not recordings) in small languages, with emerging-market phone lines pre-connected. Updated ${BUILD_DATE}.
+
+## What it is
+Voxcall runs outbound AI voice campaigns for financial services and licensed gaming operators: customer activation and reactivation, payment reminders and collections, loan servicing, dispute mediation and player invites. 30 languages supported, 7 in production delivery including Bengali, Tagalog, Vietnamese, Spanish and Portuguese. Lines pre-connected in Bangladesh, Philippines, Vietnam, Mexico and Brazil; customer SIP supported. Managed SaaS, dedicated tenant, or private deployment. Live demo (Chinese, English, Spanish) on the homepage, no sign-up: ${SITE}/
+
+## Pricing (public)
+${rates}
+Comparison: Retell typical all-in $${COMPARISON.allInLow}–$${COMPARISON.allInHigh}/min, emerging-market lines not included (${COMPARISON.note}).
+
+## Contact
+Telegram https://t.me/frankskd · WhatsApp https://wa.me/85298408659 · frank@voxcall.net
+
+${pageText}
+
+## Frequently asked questions
+${faqText}
+`
+  writeFileSync(join(dist, 'llms-full.txt'), full)
+  console.log(`prerender: llms-full.txt (${full.length} bytes)`)
 }
