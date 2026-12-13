@@ -146,7 +146,7 @@ export function LiveDemo() {
       fetch('/v1/public/voice-demo/cta', {
         method: 'POST', keepalive: true,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ kind, agent: agentId || null, target: target || null, agent_id: agentId || null }),
+        body: JSON.stringify({ kind, agent: agentId || '', target: target || kind, agent_id: agentId || '' }),
       }).catch(() => {})
     } catch {}
   }
