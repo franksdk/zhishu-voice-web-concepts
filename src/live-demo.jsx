@@ -11,12 +11,12 @@ import { useLocaleText } from './i18n'
 // from the shared realtime session (#219).
 
 const DEMO_AGENTS = [
-  { id: 'kehuyanshi_zh_collection_rt_v4', name: 'Mary · Finance collections', scene: 'Chinese · payment reminder', hint: 'Stay silent for 5 seconds — she moves to the next point on her own.' },
-  { id: 'kehuyanshi_zh_gaming_rt_v3', name: 'Xiaolin · Game invites', scene: 'Chinese · new-player offer', hint: 'Interrupt her mid-sentence. She picks up where you left off.' },
-  { id: 'kehuyanshi_en_collection_rt_v3', name: 'Emma · Finance collections', scene: 'English · payment reminder', hint: 'Ask about the deadline, then change the subject.', speak: 'Please speak English with her.' },
-  { id: 'kehuyanshi_en_gaming_rt_v3', name: 'Mia · Game invites', scene: 'English · new-player offer', hint: 'Say nothing at all — watch her keep the conversation going.', speak: 'Please speak English with her.' },
-  { id: 'kehuyanshi_es_collection_rt_v2', name: 'Lucía · Finance collections', scene: 'Spanish · payment reminder', hint: 'Interrupt her and ask what happens if you pay late.', speak: 'Please speak Spanish with her.' },
-  { id: 'kehuyanshi_es_gaming_rt_v2', name: 'Valentina · Game invites', scene: 'Spanish · new-player offer', hint: 'Ask about the bonus twice. She will not repeat herself word for word.', speak: 'Please speak Spanish with her.' },
+  { id: 'kehuyanshi_zh_collection_rt_v4', name: 'Anna · Finance collections', scene: 'Chinese · payment reminder', hint: 'Stay silent for 5 seconds — she moves to the next point on her own.', try: 'Try: ask her for a later payment date, then go silent.' },
+  { id: 'kehuyanshi_zh_gaming_rt_v3', name: 'Xiaolin · Game invites', scene: 'Chinese · new-player offer', hint: 'Interrupt her mid-sentence. She picks up where you left off.', try: 'Try: ask how long a withdrawal takes.' },
+  { id: 'kehuyanshi_en_collection_rt_v3', name: 'Emma · Finance collections', scene: 'English · payment reminder', hint: 'Ask about the deadline, then change the subject.', try: 'Try: ask what happens if you miss the deadline.', speak: 'Please speak English with her.' },
+  { id: 'kehuyanshi_en_gaming_rt_v3', name: 'Mia · Game invites', scene: 'English · new-player offer', hint: 'Say nothing at all — watch her keep the conversation going.', try: 'Try: ask how the welcome bonus is claimed.', speak: 'Please speak English with her.' },
+  { id: 'kehuyanshi_es_collection_rt_v2', name: 'Lucía · Finance collections', scene: 'Spanish · payment reminder', hint: 'Interrupt her and ask what happens if you pay late.', try: 'Try: ask for a payment plan in two parts.', speak: 'Please speak Spanish with her.' },
+  { id: 'kehuyanshi_es_gaming_rt_v2', name: 'Valentina · Game invites', scene: 'Spanish · new-player offer', hint: 'Ask about the bonus twice. She will not repeat herself word for word.', try: 'Try: ask when the bonus reaches your account.', speak: 'Please speak Spanish with her.' },
 ]
 
 function pcm16(floats, inRate) {
@@ -137,11 +137,25 @@ export function LiveDemo() {
 
   const fail = (msg) => { cleanup(); setPhase('error'); setStatus(msg) }
 
+  // Analytics beacons (batch 1): same endpoint as the CTA beacon.
+  // Query: api_audit_log method='WEBDEMO_CTA' (kind/agent in detail)
+  // joined with voice_trial_sessions source='public' for starts,
+  // completions and durations.
+  const beacon = (kind, agentId, target) => {
+    try {
+      fetch('/v1/public/voice-demo/cta', {
+        method: 'POST', keepalive: true,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ kind, agent: agentId || null, target: target || null, agent_id: agentId || null }),
+      }).catch(() => {})
+    } catch {}
+  }
   const endDemo = (fromUser) => {
     const s = sess.current
     if (fromUser && s && s.ws.readyState === 1) {
       try { s.ws.send(JSON.stringify({ type: 'end' })) } catch {}
     }
+    if (s) beacon('demo_end', s.agentId)
     cleanup()
     setPhase('ended')
     setStatus(t('Demo ended.'))
@@ -201,7 +215,7 @@ export function LiveDemo() {
     unlockAudio(ctx)
     const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}${tk.ws_path}?ticket=${encodeURIComponent(tk.ticket)}`)
     ws.binaryType = 'arraybuffer'
-    const s = { ws, stream, ctx, playAt: 0, startedAt: 0, timer: null, pumpTimer: null,
+    const s = { ws, stream, ctx, agentId: agent.id, playAt: 0, startedAt: 0, timer: null, pumpTimer: null,
                 src: null, capNode: null, frameShown: false, pending: [], pendingDur: 0, sources: [] }
     sess.current = s
     s.pumpTimer = setInterval(pump, 120)
@@ -249,7 +263,12 @@ export function LiveDemo() {
         setShowResume(ctx.state !== 'running')
         setPhase('live')
         setStatus(t('Live — just talk.'))
-        s.timer = setInterval(() => setElapsed(Math.floor((Date.now() - s.startedAt) / 1000)), 500)
+        beacon('demo_start', agent.id)
+        s.timer = setInterval(() => {
+          const secs = Math.floor((Date.now() - s.startedAt) / 1000)
+          setElapsed(secs)
+          if (secs >= 30 && !s.beacon30) { s.beacon30 = true; beacon('demo_30s', agent.id) }
+        }, 500)
       } else if (m.type === 'transcript') {
         // Assistant text completes server-side while its audio is still
         // queued here — hold the line until playback reaches the end of
@@ -270,6 +289,7 @@ export function LiveDemo() {
           ? t('Demo busy — all slots are taken. Try again in a minute.')
           : t('Something went wrong. Please try again.'))
       } else if (m.type === 'ended') {
+        beacon('demo_end', agent.id)
         cleanup()
         setPhase('ended')
         setStatus(m.reason === 'trial_max_duration'
@@ -287,15 +307,7 @@ export function LiveDemo() {
     if (box) box.scrollTop = box.scrollHeight
   }, [lines])
 
-  const cta = (target) => {
-    try {
-      fetch('/v1/public/voice-demo/cta', {
-        method: 'POST', keepalive: true,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ target, agent_id: active >= 0 ? DEMO_AGENTS[active].id : null }),
-      }).catch(() => {})
-    } catch {}
-  }
+  const cta = (target) => beacon('cta_click', active >= 0 ? DEMO_AGENTS[active].id : null, target)
 
   const busy = phase === 'connecting' || phase === 'live'
   const mm = `${Math.floor(elapsed / 60)}:${String(elapsed % 60).padStart(2, '0')}`
@@ -314,6 +326,7 @@ export function LiveDemo() {
             <span>{t(agent.scene)}</span>
             <h3>{t(agent.name)}</h3>
             <p>{t(agent.hint)}</p>
+            {agent.try && <p className="live-demo-try">{t(agent.try)}</p>}
             {agent.speak && <p className="live-demo-speak">{t(agent.speak)}</p>}
             {!(active === i && busy) && (
               <button type="button" disabled={busy} onClick={() => start(i)}>
@@ -351,6 +364,7 @@ export function LiveDemo() {
                 {(phase === 'ended' || phase === 'error') && (
                   <div className="live-demo-cta">
                     <strong>{t('Want this on your own calls?')}</strong>
+                    <a href="#pricing" onClick={() => cta('pricing')}>{t('Estimate your cost')}</a>
                     <a href="https://t.me/frankskd" target="_blank" rel="noreferrer" onClick={() => cta('telegram')}>{t('Book a pilot on Telegram')}</a>
                     <a href="https://wa.me/85298408659" target="_blank" rel="noreferrer" onClick={() => cta('whatsapp')}>{t('Chat on WhatsApp')}</a>
                   </div>

@@ -1,0 +1,29 @@
+# Caddy performance snippet — PROPOSAL ONLY, not applied (batch 1, 2026-12-13)
+# For the voxcall.net site block in /opt/caddy/Caddyfile. Tester to review
+# and apply at deploy time. Current state observed 2026-12-11: no gzip/cache
+# headers on the ~650KB JS / ~161KB CSS bundle; robots.txt/sitemap.xml/
+# favicon fell through to homepage HTML via SPA fallback (fixed in repo by
+# shipping real files in dist/ — verify file_server serves them before any
+# SPA try_files fallback).
+
+# --- add inside the voxcall.net site block ---
+
+encode gzip br
+
+# Hashed build assets: immutable, cache for a year.
+@assets path /assets/*
+header @assets Cache-Control "public, max-age=31536000, immutable"
+
+# HTML (including per-locale /zh/ /es/ /fr/ /de/ /ja/): always revalidate
+# so copy/pricing updates land immediately.
+@html path / /index.html /zh/* /es/* /fr/* /de/* /ja/* /demo /deployment.html /privacy.html /terms.html
+header @html Cache-Control "no-cache"
+
+# SEO/AI-discovery files: short cache, correct types come from file_server.
+@seo path /robots.txt /sitemap.xml /llms.txt /favicon.svg /favicon.png /apple-touch-icon.png
+header @seo Cache-Control "public, max-age=3600"
+
+# NOTE: ensure the static file_server / try_files order serves real files
+# (robots.txt, sitemap.xml, llms.txt, favicons, /zh/index.html etc.)
+# before any SPA fallback to /index.html, otherwise crawlers get HTML
+# for robots/sitemap again.

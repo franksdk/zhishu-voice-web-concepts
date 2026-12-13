@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
     "build:site": "vite build --config vite.fourth.config.js",
     "preview:site": "vite preview --config vite.fourth.config.js --host 127.0.0.1",
     "preview": "vite preview --host 127.0.0.1"

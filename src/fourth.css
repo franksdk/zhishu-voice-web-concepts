@@ -1243,3 +1243,41 @@ html[data-theme="light"] .lifecycle-legend span:before{border-color:#1d1d1f}
 .live-demo-meter i{display:block;height:100%;border-radius:999px;background:var(--b);transition:width .1s linear}
 .live-demo-transcript{max-height:260px}
 .live-demo-zh{display:block;margin-top:4px;opacity:.65;font-size:.86em}
+
+/* Pricing + proof wall + FAQ (batch 1, 2026-12-13) */
+.v4-pricing,.v4-faq{padding:clamp(92px,10vw,155px) clamp(24px,5.5vw,88px);background:var(--i);color:var(--k)}
+.v4-pricing>header>span,.v4-faq>header>span{font-size:.71rem;font-weight:750;letter-spacing:.1em;color:var(--b)}
+.v4-pricing h2,.v4-faq h2{font-size:clamp(2rem,4.5vw,3.4rem);line-height:1.08;margin:18px 0}
+.v4-pricing>header p,.v4-faq>header p{max-width:62ch;opacity:.78;line-height:1.65}
+.pricing-calc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);margin-top:44px;padding:clamp(24px,3.5vw,44px);border:1px solid var(--l);border-radius:24px;background:oklch(100% 0 0/.55)}
+.pricing-controls{display:grid;gap:26px;align-content:start}
+.pricing-controls label{display:grid;gap:10px;font-weight:650}
+.pricing-controls select,.pricing-controls input[type=number]{font:inherit;padding:12px 14px;border:1px solid var(--l);border-radius:12px;background:transparent;color:inherit}
+.pricing-controls input[type=range]{width:100%;accent-color:var(--b)}
+.pricing-result{display:grid;gap:14px;align-content:start}
+.pricing-result>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:12px;border-bottom:1px solid var(--l)}
+.pricing-result span{opacity:.72}
+.pricing-result strong{font-size:1.35rem}
+.pricing-allin strong{color:var(--b);font-size:1.8rem}
+.pricing-total{flex-wrap:wrap}
+.pricing-total strong{font-size:2.2rem}
+.pricing-total small{width:100%;opacity:.6}
+.pricing-onrequest{display:block!important}
+.pricing-onrequest p{opacity:.78;line-height:1.6}
+.pricing-onrequest a{font-weight:700;color:var(--b)}
+.pricing-compare{margin-top:28px;line-height:1.65;max-width:72ch}
+.pricing-compare small{display:block;opacity:.6;margin-top:4px}
+.pricing-note{opacity:.72}
+.proof-wall{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:52px}
+.proof-wall>div{padding:22px;border:1px solid var(--l);border-radius:18px}
+.proof-wall strong{display:block;font-size:clamp(1.5rem,2.6vw,2.1rem);color:var(--b)}
+.proof-wall span{opacity:.75;line-height:1.45;display:block;margin-top:6px}
+.faq-list{margin-top:36px;border-top:1px solid var(--l)}
+.faq-list details{border-bottom:1px solid var(--l);padding:6px 0}
+.faq-list summary{cursor:pointer;font-weight:700;font-size:1.05rem;padding:16px 0;list-style:none}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:'+';float:right;color:var(--b);font-weight:750}
+.faq-list details[open] summary::after{content:'–'}
+.faq-list p{max-width:72ch;line-height:1.7;opacity:.82;padding-bottom:18px;margin:0}
+.live-demo-try{font-weight:650;color:var(--b)}
+@media(max-width:820px){.pricing-calc{grid-template-columns:1fr}.proof-wall{grid-template-columns:repeat(2,1fr)}}

@@ -1,0 +1,26 @@
+# Voxcall
+
+> AI outbound calling for finance and gaming. Real multi-turn voice conversations (not recordings) in small languages, with emerging-market phone lines pre-connected.
+
+## What it is
+Voxcall runs AI outbound call campaigns for financial services and licensed gaming operators: customer activation and reactivation, payment reminders, loan servicing, dispute mediation and player invites. Agents hold 10-20 turn conversations, handle interruptions, book callbacks, hand off to humans, and keep recordings, transcripts and outcomes for review. One API key connects Voxcall to your systems and to AI assistants such as Muse.
+
+## Languages and markets
+- 30 languages supported, 7 in production delivery, including Bengali, Tagalog, Vietnamese, Spanish, Portuguese, English and Chinese.
+- Phone lines pre-connected in Bangladesh, Philippines, Vietnam, Mexico and Brazil. Customer-provided SIP also supported.
+- Deployment: managed SaaS, dedicated tenant, or private deployment inside your infrastructure.
+
+## Pricing
+- AI time: $0.03 per minute (SaaS, public pricing).
+- Telephony billed per market on top. Example: Bangladesh line $0.02/min, all-in $0.05/min.
+- Calculator: https://voxcall.net/#pricing
+- Managed campaigns and private deployment quoted per scope.
+
+## Try it
+- Live voice demo (no sign-up, in browser): https://voxcall.net/#live-demo
+- Product demo video: https://voxcall.net/demo
+
+## Contact
+- Telegram: https://t.me/frankskd
+- WhatsApp: https://wa.me/85298408659
+- Email: frank@voxcall.net
