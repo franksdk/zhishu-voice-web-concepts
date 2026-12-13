@@ -55,8 +55,8 @@ export const FAQ_ITEMS = [
   {
     q: 'How does pricing work?',
     qZh: '怎么收费？',
-    a: 'AI time is $0.03 per minute on the SaaS plan. Telephony is billed per market on top — for example Bangladesh line pricing is $0.02 per minute, so the all-in rate there is $0.05 per minute. Use the calculator above for your volume; managed and private-deployment plans are quoted per scope.',
-    aZh: 'SaaS 方案 AI 费 $0.03/分钟，线路费按市场另计——例如孟加拉线路 $0.02/分钟，全包价即 $0.05/分钟。用上方计算器按你的量测算；代运营与私有化方案按范围报价。',
+    a: 'AI time is $0.03 per minute on the SaaS plan. Telephony is billed per market on top. All-in rates: Bangladesh $0.05, Philippines $0.11, Vietnam $0.075, Mexico $0.04 and Brazil $0.05 per minute. Use the calculator above for your volume; managed and private-deployment plans are quoted per scope.',
+    aZh: 'SaaS 方案 AI 费 $0.03/分钟，线路费按市场另计。全包价：孟加拉 $0.05、菲律宾 $0.11、越南 $0.075、墨西哥 $0.04、巴西 $0.05/分钟。用上方计算器按你的量测算；代运营与私有化方案按范围报价。',
   },
   {
     q: 'Which languages are supported?',

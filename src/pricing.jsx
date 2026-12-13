@@ -7,7 +7,8 @@ import { FAQ_ITEMS } from './faq-data'
 // Public numbers only: AI $0.03/min, BD line $0.02/min, other markets
 // "on request" until list prices are published (pricing-config.js).
 
-const money = (v, digits = 3) => `$${v.toFixed(digits)}`
+// Rates carry up to 3 decimals (VN all-in $0.075) - never round to 2.
+const money = (v) => `$${Number(v.toFixed(3))}`
 
 export function PricingSection() {
   const t = useLocaleText()
@@ -42,18 +43,18 @@ export function PricingSection() {
           </label>
         </div>
         <div className="pricing-result">
-          <div><span>{t('AI rate')}</span><strong>{money(AI_RATE, 2)}{t('/min')}</strong></div>
+          <div><span>{t('AI rate')}</span><strong>{money(AI_RATE)}{t('/min')}</strong></div>
           <div>
             <span>{t('Line rate')}</span>
-            <strong>{country.lineRate != null ? `${money(country.lineRate, 2)}${t('/min')}` : t('On request')}</strong>
+            <strong>{country.lineRate != null ? `${money(country.lineRate)}${t('/min')}` : t('On request')}</strong>
           </div>
           {rate != null ? (
             <>
-              <div className="pricing-allin"><span>{t('All-in rate')}</span><strong>{money(rate, 2)}{t('/min')}</strong></div>
+              <div className="pricing-allin"><span>{t('All-in rate')}</span><strong>{money(rate)}{t('/min')}</strong></div>
               <div className="pricing-total">
                 <span>{t('Estimated monthly total')}</span>
                 <strong>{`$${total.toLocaleString('en-US', { maximumFractionDigits: 0 })}`}</strong>
-                <small>{`${minutes.toLocaleString('en-US')} ${t('minutes')} × ${money(rate, 2)}`}</small>
+                <small>{`${minutes.toLocaleString('en-US')} ${t('minutes')} × ${money(rate)}`}</small>
               </div>
             </>
           ) : (

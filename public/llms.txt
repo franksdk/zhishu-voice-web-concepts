@@ -12,7 +12,7 @@ Voxcall runs AI outbound call campaigns for financial services and licensed gami
 
 ## Pricing
 - AI time: $0.03 per minute (SaaS, public pricing).
-- Telephony billed per market on top. Example: Bangladesh line $0.02/min, all-in $0.05/min.
+- Telephony billed per market on top. All-in rates (AI + line): Bangladesh $0.05/min (line $0.02), Philippines $0.11/min (line $0.08), Vietnam $0.075/min (line $0.045), Mexico $0.04/min (line $0.01), Brazil $0.05/min (line $0.02).
 - Calculator: https://voxcall.net/#pricing
 - Managed campaigns and private deployment quoted per scope.
 

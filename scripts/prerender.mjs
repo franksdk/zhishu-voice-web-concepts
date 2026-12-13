@@ -113,12 +113,15 @@ const COPY = {
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 function pricingSummary(code) {
-  const bd = COUNTRIES.find(c => c.code === 'BD')
-  const allIn = (AI_RATE + bd.lineRate).toFixed(2)
+  const fmt = v => `$${Number(v.toFixed(3))}`
+  const rates = COUNTRIES.map(c => ({ ...c, allIn: AI_RATE + c.lineRate }))
   if (code === 'zh-CN') {
-    return `AI 费 $${AI_RATE.toFixed(2)}/分钟（SaaS 公开价），线路费按市场另计。孟加拉线路 $${bd.lineRate.toFixed(2)}/分钟，全包价 $${allIn}/分钟（例如每月 10,000 分钟约 $500）。菲律宾、越南、墨西哥、巴西线路已预接通，公开标价确认中，可询价。对比：Retell 典型全包价 $${COMPARISON.allInLow}–$${COMPARISON.allInHigh}/分钟，且不含新兴市场线路（${COMPARISON.note}）。`
+    const names = { BD: '孟加拉', PH: '菲律宾', VN: '越南', MX: '墨西哥', BR: '巴西' }
+    const list = rates.map(c => `${names[c.code]}全包 ${fmt(c.allIn)}/分钟（线路 ${fmt(c.lineRate)}）`).join('、')
+    return `AI 费 $${AI_RATE.toFixed(2)}/分钟（SaaS 公开价），线路费按市场另计。${list}。例如孟加拉每月 10,000 分钟约 $500。对比：Retell 典型全包价 $${COMPARISON.allInLow}–$${COMPARISON.allInHigh}/分钟，且不含新兴市场线路（${COMPARISON.note}）。`
   }
-  return `AI time is $${AI_RATE.toFixed(2)} per minute (public SaaS pricing); telephony is billed per market on top. Bangladesh line pricing is $${bd.lineRate.toFixed(2)} per minute, an all-in rate of $${allIn} per minute (for example 10,000 minutes a month is about $500). Lines are pre-connected in the Philippines, Vietnam, Mexico and Brazil; public list prices there are being finalized — ask us for the all-in quote. For comparison, Retell typical all-in pricing runs $${COMPARISON.allInLow}–$${COMPARISON.allInHigh} per minute with emerging-market lines not included (${COMPARISON.note}).`
+  const list = rates.map(c => `${c.name} ${fmt(c.allIn)}/min all-in (line ${fmt(c.lineRate)})`).join(', ')
+  return `AI time is $${AI_RATE.toFixed(2)} per minute (public SaaS pricing); telephony is billed per market on top. All-in rates: ${list}. For example 10,000 minutes a month in Bangladesh is about $500. For comparison, Retell typical all-in pricing runs $${COMPARISON.allInLow}–$${COMPARISON.allInHigh} per minute with emerging-market lines not included (${COMPARISON.note}).`
 }
 
 function proofSummary(code) {
