@@ -5,7 +5,7 @@ export const AI_RATE = 0.03
 
 export const COUNTRIES = [
   { code: 'BD', name: 'Bangladesh', lineRate: 0.02 },
-  { code: 'PH', name: 'Philippines', lineRate: 0.08 },
+  { code: 'PH', name: 'Philippines', lineRate: 0.07 },
   { code: 'VN', name: 'Vietnam', lineRate: 0.045 },
   { code: 'MX', name: 'Mexico', lineRate: 0.01 },
   { code: 'BR', name: 'Brazil', lineRate: 0.02 },
