@@ -27,8 +27,8 @@ const COPY = {
   en: {
     title: 'Voxcall | AI Outbound for Finance & Gaming',
     desc: 'Voxcall: AI outbound calling for finance & gaming. Real multi-turn conversations in Bengali, Tagalog, Vietnamese, Spanish and more, emerging-market lines pre-connected, AI at $0.03/min.',
-    h1: "The industries others won't take. The languages others can't call. AI outbound, done right.",
-    hero: 'Real multi-turn conversations, not recordings; emerging-market lines pre-connected; AI at $0.03 per minute — roughly a third to a fifth of the typical Retell/Vapi all-in price. Finance and gaming, 30 languages supported, 7 in production.',
+    h1: "AI outbound calls in the languages your customers actually speak.",
+    hero: 'Local lines pre-connected in Bangladesh, the Philippines, Vietnam, Mexico and Brazil. Production Bengali, Tagalog and Vietnamese conversations — built for finance and gaming activation, payment reminders and reactivation.',
     sections: [
       ['Live demo', 'Talk to a production-style agent right now in your browser, no sign-up: finance collections and game invites in Chinese, English and Spanish. Interrupt it, go silent, change the subject.'],
       ['Products', 'AI outbound agents, realtime voice, smart call centre, mediation and voice analytics — start with the business job, not the technology.'],
@@ -43,8 +43,8 @@ const COPY = {
   'zh-CN': {
     title: 'Voxcall | 金融与游戏 AI 外呼',
     desc: 'Voxcall：为金融与游戏打造的 AI 外呼。孟加拉语、他加禄语、越南语、西班牙语等多轮真对话，新兴市场线路预接通，AI 费 $0.03/分钟。',
-    h1: '别人不接的行业，别人打不了的语言——AI 外呼，我们专做。',
-    hero: '多轮真对话、非录播；新兴市场线路预接通，AI 费 $0.03/分钟，约为 Retell/Vapi 典型全包价的 1/3 到 1/5。金融与游戏，30 种语言可支持、7 种已生产交付。',
+    h1: '用客户真正会说的语言，打好每一通 AI 电话。',
+    hero: '孟加拉、菲律宾、越南、墨西哥、巴西本地线路预接通；孟加拉语、他加禄语、越南语已生产交付，专为金融与游戏的客户激活、还款提醒与用户召回打造。',
     sections: [
       ['实时演示', '无需注册，直接在浏览器里和生产级智能体对话：中文、英文、西班牙语的金融催收与游戏邀约。可以打断它、保持沉默、换话题。'],
       ['产品', 'AI 外呼智能体、实时语音、智能呼叫中心、调解与语音分析——从业务目标出发，而不是从技术出发。'],
